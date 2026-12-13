@@ -44,7 +44,7 @@ abstract final class RecipeDetailPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_0ha8p4b2",
+                  key: "Text_lowim6fi",
                   type: "Text",
                   path: "RecipeDetailPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -62,31 +62,31 @@ abstract final class RecipeDetailPageWidgets {
             name: "RecipeDetailBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_5iakdu8c",
+                key: "Column_1tnbkk6u",
                 type: "Column",
                 path: "RecipeDetailPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Container_zxa89e45",
+                    key: "Container_h2s5enlx",
                     type: "Container",
                     path: "RecipeDetailPage.body[0].children[0].children[0]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_llhvfb7z",
+                        key: "Column_xoh7qo09",
                         type: "Column",
                         path: "RecipeDetailPage.body[0].children[0].children[0].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Row_es8dy3ks",
+                            key: "Row_e5643f5c",
                             type: "Row",
                             path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[0]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "IconButton_973nh5s1",
+                                key: "IconButton_5lt4xgtp",
                                 type: "IconButton",
                                 path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[0].children[0]",
                                 name: "IconButton",
@@ -95,13 +95,13 @@ abstract final class RecipeDetailPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Row_dw6prxbt",
+                                key: "Row_sutkuvzp",
                                 type: "Row",
                                 path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[0].children[1]",
                                 name: "Row",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Button_qcnjynsv",
+                                    key: "Button_hfowsbip",
                                     type: "Button",
                                     path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[0].children[1].children[0]",
                                     name: "ToggleFavoriteButton",
@@ -111,7 +111,7 @@ abstract final class RecipeDetailPageWidgets {
                                     ],
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Button_rpcxefmt",
+                                    key: "Button_e5wyreec",
                                     type: "Button",
                                     path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[0].children[1].children[1]",
                                     name: "DeleteRecipeButton",
@@ -125,13 +125,13 @@ abstract final class RecipeDetailPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Container_1n7hmfom",
+                            key: "Container_swcxr2i6",
                             type: "Container",
                             path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[1]",
                             name: "Container",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_yyen0svk",
+                                key: "Text_x5hxhkdh",
                                 type: "Text",
                                 path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[1].children[0]",
                                 name: "Text",
@@ -140,155 +140,44 @@ abstract final class RecipeDetailPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_2oiwmf62",
+                            key: "Text_v3ycutj2",
                             type: "Text",
                             path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[2]",
                             name: "Text",
-                          ),
-                          ffai.ProjectWidgetHandle(
-                            key: "Text_6ltfa2e7",
-                            type: "Text",
-                            path: "RecipeDetailPage.body[0].children[0].children[0].children[0].children[3]",
-                            name: "Text",
-                            text: "Golden, hearty, and ready in 20 minutes.",
                           ),
                         ],
                       ),
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_keuqcvlq",
+                    key: "Container_c3jw60dt",
                     type: "Container",
                     path: "RecipeDetailPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Row_r3y2xbom",
-                        type: "Row",
-                        path: "RecipeDetailPage.body[0].children[0].children[1].children[0]",
-                        name: "Row",
-                        children: <ffai.ProjectWidgetHandle>[
-                          ffai.ProjectWidgetHandle(
-                            key: "Column_5b90a4xd",
-                            type: "Column",
-                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[0]",
-                            name: "Column",
-                            children: <ffai.ProjectWidgetHandle>[
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_hb4pdyll",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[0].children[0]",
-                                name: "Text",
-                                text: "20 min",
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_7eku0hqq",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[0].children[1]",
-                                name: "Text",
-                                text: "Total time",
-                              ),
-                            ],
-                          ),
-                          ffai.ProjectWidgetHandle(
-                            key: "Column_a9gnwoip",
-                            type: "Column",
-                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[1]",
-                            name: "Column",
-                            children: <ffai.ProjectWidgetHandle>[
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_zitisg0q",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[1].children[0]",
-                                name: "Text",
-                                text: "420",
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_tx3qblkx",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[1].children[1]",
-                                name: "Text",
-                                text: "kcal / serve",
-                              ),
-                            ],
-                          ),
-                          ffai.ProjectWidgetHandle(
-                            key: "Column_49bl3lja",
-                            type: "Column",
-                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[2]",
-                            name: "Column",
-                            children: <ffai.ProjectWidgetHandle>[
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_40h0vapl",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[2].children[0]",
-                                name: "Text",
-                                text: "Budget",
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_atqq015m",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[2].children[1]",
-                                name: "Text",
-                                text: "Low cost",
-                              ),
-                            ],
-                          ),
-                          ffai.ProjectWidgetHandle(
-                            key: "Column_0k6ge09o",
-                            type: "Column",
-                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[3]",
-                            name: "Column",
-                            children: <ffai.ProjectWidgetHandle>[
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_ee22bzwi",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[3].children[0]",
-                                name: "Text",
-                                text: "2 Serves",
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Text_hoavvdan",
-                                type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[3].children[1]",
-                                name: "Text",
-                                text: "Portions",
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  ffai.ProjectWidgetHandle(
-                    key: "Container_is2kpdsm",
-                    type: "Container",
-                    path: "RecipeDetailPage.body[0].children[0].children[2]",
-                    name: "Container",
-                    children: <ffai.ProjectWidgetHandle>[
-                      ffai.ProjectWidgetHandle(
-                        key: "Column_rw57z4hd",
+                        key: "Column_b8nkfcay",
                         type: "Column",
-                        path: "RecipeDetailPage.body[0].children[0].children[2].children[0]",
+                        path: "RecipeDetailPage.body[0].children[0].children[1].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_33wb1ab9",
+                            key: "Text_zpjk7woi",
                             type: "Text",
-                            path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[0]",
+                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Text",
                             text: "What you’ll need",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_w9wkg8qv",
+                            key: "Text_sr2bes7i",
                             type: "Text",
-                            path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[1]",
+                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[1]",
                             name: "Text",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_vd5ehep2",
+                            key: "Button_zl77bsoy",
                             type: "Button",
-                            path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[2]",
+                            path: "RecipeDetailPage.body[0].children[0].children[1].children[0].children[2]",
                             name: "AddMissingToShoppingButton",
                             text: "Add missing items to shopping list",
                             triggers: const <String>[
@@ -300,43 +189,43 @@ abstract final class RecipeDetailPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_ixhjs65w",
+                    key: "Container_jekwhd8x",
                     type: "Container",
-                    path: "RecipeDetailPage.body[0].children[0].children[3]",
+                    path: "RecipeDetailPage.body[0].children[0].children[2]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_jfh3cbi3",
+                        key: "Column_a3nccuhr",
                         type: "Column",
-                        path: "RecipeDetailPage.body[0].children[0].children[3].children[0]",
+                        path: "RecipeDetailPage.body[0].children[0].children[2].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Column_jgzmwng1",
+                            key: "Column_j5bhus0b",
                             type: "Column",
-                            path: "RecipeDetailPage.body[0].children[0].children[3].children[0].children[0]",
+                            path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[0]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_b4k96pu5",
+                                key: "Text_nkea4c3l",
                                 type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[3].children[0].children[0].children[0]",
+                                path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[0].children[0]",
                                 name: "Text",
                                 text: "Let’s get cooking",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_g6yxuyn5",
+                                key: "Text_bfbkhsyj",
                                 type: "Text",
-                                path: "RecipeDetailPage.body[0].children[0].children[3].children[0].children[0].children[1]",
+                                path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[0].children[1]",
                                 name: "Text",
                                 text: "Step-by-step instructions",
                               ),
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_tzxefwyh",
+                            key: "Text_5ucqks1w",
                             type: "Text",
-                            path: "RecipeDetailPage.body[0].children[0].children[3].children[0].children[1]",
+                            path: "RecipeDetailPage.body[0].children[0].children[2].children[0].children[1]",
                             name: "Text",
                           ),
                         ],
@@ -344,9 +233,9 @@ abstract final class RecipeDetailPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Button_m7u8x3pl",
+                    key: "Button_z7wcbnpx",
                     type: "Button",
-                    path: "RecipeDetailPage.body[0].children[0].children[4]",
+                    path: "RecipeDetailPage.body[0].children[0].children[3]",
                     name: "MarkMealCookedButton",
                     text: "I cooked this meal",
                     triggers: const <String>[

@@ -396,6 +396,37 @@ try {
 ''',
   );
 
+  final extractIngredients = app.customFunction(
+    'extractRecipeIngredients',
+    args: {'recipeText': string, 'fallback': string},
+    returns: string,
+    description:
+        'Pulls the Ingredients section out of a formatted AI recipe.',
+    code: r'''
+final text = recipeText ?? '';
+final start = text.indexOf('Ingredients:');
+if (start < 0) return (fallback ?? text);
+final rest = text.substring(start + 'Ingredients:'.length);
+final end = rest.indexOf('Steps:');
+final body = (end < 0 ? rest : rest.substring(0, end)).trim();
+return body.isEmpty ? (fallback ?? '') : body;
+''',
+  );
+
+  final extractSteps = app.customFunction(
+    'extractRecipeSteps',
+    args: {'recipeText': string, 'fallback': string},
+    returns: string,
+    description: 'Pulls the Steps section out of a formatted AI recipe.',
+    code: r'''
+final text = recipeText ?? '';
+final start = text.indexOf('Steps:');
+if (start < 0) return (fallback ?? text);
+final body = text.substring(start + 'Steps:'.length).trim();
+return body.isEmpty ? (fallback ?? '') : body;
+''',
+  );
+
   final authTokenFn = app.customFunction(
     'currentAuthToken',
     returns: string,
@@ -627,39 +658,18 @@ try {
                     width: double.infinity,
                     height: 56,
                     padding: 16,
-                    onTap: [
-                      UpdateAppStateBatch([
-                        UpdateAppStateMutation.set(
-                          ff.AppState.profileNotificationsOn,
-                          Not(AppState(ff.AppState.profileNotificationsOn)),
-                        ),
-                      ]),
-                      Snackbar('Notification preference updated'),
-                    ],
                     child: Row(
                       mainAxis: MainAxis.spaceBetween,
                       children: [
                         Text('Notifications', style: Styles.bodyMedium),
-                        Row(
-                          spacing: 6,
-                          children: [
-                            Text(
-                              CodeExpression(
-                                "on == true ? 'On' : 'Off'",
-                                args: {
-                                  'on': AppState(ff.AppState.profileNotificationsOn),
-                                },
-                                returns: string,
-                              ),
-                              style: Styles.labelMedium,
-                              color: Colors.secondaryText,
+                        Toggle(
+                          value: AppState(ff.AppState.profileNotificationsOn),
+                          onChanged: UpdateAppStateBatch([
+                            UpdateAppStateMutation.set(
+                              ff.AppState.profileNotificationsOn,
+                              const WidgetValue(),
                             ),
-                            const Icon(
-                              'chevron_right',
-                              size: 18,
-                              color: Colors.secondaryText,
-                            ),
-                          ],
+                          ]),
                         ),
                       ],
                     ),
@@ -1002,7 +1012,7 @@ try {
                   color: Colors.primary,
                   textColor: Colors.hex(0xFFFFFFFF),
                   borderRadius: 20,
-                  padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   onTap: [
                     SetState('isEditingPantry', false),
                     SetState('pantryNameInput', ''),
@@ -1113,7 +1123,7 @@ try {
                     color: Colors.primary,
                     textColor: Colors.hex(0xFFFFFFFF),
                     borderRadius: 13,
-                    padding: EdgeInsets.symmetric(vertical: 12),
+                    padding: EdgeInsets.symmetric(vertical: 16),
                     visible: Not(State('isEditingPantry')),
                     onTap: If(
                       Equals(State('pantryNameInput'), ''),
@@ -1152,7 +1162,7 @@ try {
                     color: Colors.secondary,
                     textColor: Colors.hex(0xFFFFFFFF),
                     borderRadius: 13,
-                    padding: EdgeInsets.symmetric(vertical: 12),
+                    padding: EdgeInsets.symmetric(vertical: 16),
                     visible: State('isEditingPantry'),
                     onTap: If(
                       Equals(State('pantryNameInput'), ''),
@@ -1278,11 +1288,11 @@ try {
                           'activeCategory': State('activeCategory'),
                         },
                       ),
-                      child: Row(
-                        mainAxis: MainAxis.spaceBetween,
+                      child: Column(
+                        crossAxis: CrossAxis.start,
+                        spacing: 8,
                         children: [
-                          Expanded(
-                            Column(
+                          Column(
                               crossAxis: CrossAxis.start,
                               spacing: 6,
                               children: [
@@ -1312,7 +1322,6 @@ try {
                                 ),
                               ],
                             ),
-                          ),
                           Row(
                             spacing: 2,
                             children: [
@@ -1438,7 +1447,7 @@ try {
                     color: Colors.secondary,
                     textColor: Colors.hex(0xFFFFFFFF),
                     borderRadius: 16,
-                    padding: EdgeInsets.symmetric(vertical: 14),
+                    padding: EdgeInsets.symmetric(vertical: 16),
                     onTap: [
                       const UploadData(
                         key: 'centerProxyUpload',
@@ -1557,7 +1566,7 @@ try {
                     color: Colors.primary,
                     textColor: Colors.hex(0xFFFFFFFF),
                     borderRadius: 13,
-                    padding: EdgeInsets.symmetric(vertical: 14),
+                    padding: EdgeInsets.symmetric(vertical: 16),
                     onTap: [
                       SetState(ff.Pages.scanPage.state.isBusy, true),
                       ApiCall(
@@ -1620,7 +1629,7 @@ try {
                     color: Colors.secondary,
                     textColor: Colors.hex(0xFFFFFFFF),
                     borderRadius: 13,
-                    padding: EdgeInsets.symmetric(vertical: 14),
+                    padding: EdgeInsets.symmetric(vertical: 16),
                     onTap: [
                       FirestoreCreate(
                         ff.Collections.recipes,
@@ -1656,6 +1665,36 @@ try {
                 ],
               ),
             ),
+
+            // Scan tips card
+            Container(
+              width: double.infinity,
+              padding: 16,
+              borderRadius: 18,
+              color: Colors.hex(0xFFEDF5EB),
+              child: Column(
+                crossAxis: CrossAxis.start,
+                spacing: 6,
+                children: [
+                  Text('Tips for a better scan', style: Styles.titleSmall),
+                  Text(
+                    'Use good lighting and keep the whole shelf in frame.',
+                    style: Styles.bodySmall,
+                    color: Colors.secondaryText,
+                  ),
+                  Text(
+                    'Review the detected items before generating a recipe.',
+                    style: Styles.bodySmall,
+                    color: Colors.secondaryText,
+                  ),
+                  Text(
+                    'Add amounts in your Pantry so the AI can cook smarter.',
+                    style: Styles.bodySmall,
+                    color: Colors.secondaryText,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -1665,10 +1704,7 @@ try {
   // ---------------------------------------------------------------------------
   // 7. Rebuild AiChefPage (Preserving ProxyRecipe & ProxyScan)
   // ---------------------------------------------------------------------------
-  app.editPageState(ff.Pages.aiChefPage, (state) {
-    state.ensureField('selectedTime', string.withDefault('Under 15 min'));
-    state.ensureField('selectedDiet', string.withDefault('High protein'));
-  });
+
 
   app.editPage(ff.Pages.aiChefPage, (page) {
     _hideAppBar(page, ff.Pages.aiChefPage, 'AI Chef');
@@ -1775,6 +1811,7 @@ try {
                         name: 'ScanIngredientsButton',
                         variant: ButtonVariant.outlined,
                         borderRadius: 12,
+                        padding: EdgeInsets.symmetric(vertical: 12),
                         onTap: [
                           const UploadData(
                             key: 'scanUploadProxy',
@@ -1848,6 +1885,7 @@ try {
                         name: 'UseMyPantryButton',
                         variant: ButtonVariant.outlined,
                         borderRadius: 12,
+                        padding: EdgeInsets.symmetric(vertical: 12),
                         onTap: [
                           FirestoreQuery(
                             ff.Collections.pantryItems,
@@ -1925,48 +1963,6 @@ try {
           ),
 
           // Make It Your Way (Preference Block)
-          Text('Make it your way', style: Styles.titleMedium),
-          Container(
-            width: double.infinity,
-            padding: 16,
-            borderRadius: 17,
-            color: Colors.secondaryBackground,
-            borderColor: Colors.alternate,
-            borderWidth: 1,
-            child: Column(
-              crossAxis: CrossAxis.start,
-              spacing: 10,
-              children: [
-                Text(
-                  'COOKING TIME',
-                  style: Styles.labelSmall,
-                  color: Colors.secondaryText,
-                ),
-                Dropdown(
-                  options: const ['Under 15 min', '30 min', 'Any time'],
-                  value: State(ff.Pages.aiChefPage.state.selectedTime),
-                  onChanged: SetState(
-                    ff.Pages.aiChefPage.state.selectedTime,
-                    const WidgetValue(),
-                  ),
-                ),
-                Text(
-                  'DIET & MEAL',
-                  style: Styles.labelSmall,
-                  color: Colors.secondaryText,
-                ),
-                Dropdown(
-                  options: const ['Vegetarian', 'High protein', 'Dinner'],
-                  value: State(ff.Pages.aiChefPage.state.selectedDiet),
-                  onChanged: SetState(
-                    ff.Pages.aiChefPage.state.selectedDiet,
-                    const WidgetValue(),
-                  ),
-                ),
-              ],
-            ),
-          ),
-
           // Primary Generate CTA
           Button(
             'Generate my recipes',
@@ -1976,7 +1972,7 @@ try {
             color: Colors.primary,
             textColor: Colors.hex(0xFFFFFFFF),
             borderRadius: 13,
-            padding: EdgeInsets.symmetric(vertical: 14),
+            padding: EdgeInsets.symmetric(vertical: 18),
             onTap: If(
               Equals(
                 State(ff.Pages.aiChefPage.state.scannedIngredients),
@@ -2074,7 +2070,7 @@ try {
                   color: Colors.secondary,
                   textColor: Colors.hex(0xFFFFFFFF),
                   borderRadius: 13,
-                  padding: EdgeInsets.symmetric(vertical: 14),
+                  padding: EdgeInsets.symmetric(vertical: 18),
                   onTap: [
                     FirestoreCreate(
                       ff.Collections.recipes,
@@ -2461,54 +2457,6 @@ try {
                     style: Styles.headlineMedium,
                     color: Colors.hex(0xFFFFFFFF),
                   ),
-                  Text(
-                    'Golden, hearty, and ready in 20 minutes.',
-                    style: Styles.bodySmall,
-                    color: Colors.hex(0xFFE2E8E3),
-                  ),
-                ],
-              ),
-            ),
-
-            // 4-Column Meta Bar
-            Container(
-              width: double.infinity,
-              padding: 14,
-              borderRadius: 16,
-              color: Colors.secondaryBackground,
-              borderColor: Colors.alternate,
-              borderWidth: 1,
-              child: Row(
-                mainAxis: MainAxis.spaceAround,
-                children: [
-                  Column(
-                    spacing: 2,
-                    children: [
-                      Text('20 min', style: Styles.titleSmall, color: Colors.primary),
-                      Text('Total time', style: Styles.labelSmall, color: Colors.secondaryText),
-                    ],
-                  ),
-                  Column(
-                    spacing: 2,
-                    children: [
-                      Text('420', style: Styles.titleSmall, color: Colors.primary),
-                      Text('kcal / serve', style: Styles.labelSmall, color: Colors.secondaryText),
-                    ],
-                  ),
-                  Column(
-                    spacing: 2,
-                    children: [
-                      Text('Budget', style: Styles.titleSmall, color: Colors.primary),
-                      Text('Low cost', style: Styles.labelSmall, color: Colors.secondaryText),
-                    ],
-                  ),
-                  Column(
-                    spacing: 2,
-                    children: [
-                      Text('2 Serves', style: Styles.titleSmall, color: Colors.primary),
-                      Text('Portions', style: Styles.labelSmall, color: Colors.secondaryText),
-                    ],
-                  ),
                 ],
               ),
             ),
@@ -2527,7 +2475,13 @@ try {
                 children: [
                   Text('What you’ll need', style: Styles.titleMedium),
                   Text(
-                    PageParam('recipe')['ingredientsText'],
+                    CustomFunction(
+                      extractIngredients,
+                      args: {
+                        'recipeText': PageParam('recipe')['stepsText'],
+                        'fallback': PageParam('recipe')['ingredientsText'],
+                      },
+                    ),
                     style: Styles.bodyMedium,
                   ),
                   Button(
@@ -2543,7 +2497,13 @@ try {
                         ff.Collections.shoppingItems,
                         fields: {
                           'userEmail': const AuthUser(AuthUserField.email),
-                          'name': PageParam('recipe')['ingredientsText'],
+                          'name': CustomFunction(
+                            extractIngredients,
+                            args: {
+                              'recipeText': PageParam('recipe')['stepsText'],
+                              'fallback': PageParam('recipe')['ingredientsText'],
+                            },
+                          ),
                           'checked': false,
                           'addedAt': CodeExpression(
                             'DateTime.now()',
@@ -2583,7 +2543,13 @@ try {
                     ],
                   ),
                   Text(
-                    PageParam('recipe')['stepsText'],
+                    CustomFunction(
+                      extractSteps,
+                      args: {
+                        'recipeText': PageParam('recipe')['stepsText'],
+                        'fallback': PageParam('recipe')['stepsText'],
+                      },
+                    ),
                     style: Styles.bodyMedium,
                   ),
                 ],

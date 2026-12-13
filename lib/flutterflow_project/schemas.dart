@@ -169,6 +169,8 @@ abstract final class CustomCode {
   static const functions = <String>[
     "buildRecipeRequestJson",
     "currentAuthToken",
+    "extractRecipeIngredients",
+    "extractRecipeSteps",
     "extractRecipeTitle",
     "formatRecipeEnvelope",
     "formatScanEnvelope",
