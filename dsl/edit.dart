@@ -131,36 +131,6 @@ Usage:
 }
 
 const _workerUrl = 'https://fridge-ai-proxy.fridgetotable-app.workers.dev';
-const _extractPartsExpr =
-    r"(candidates != null && candidates.isNotEmpty) ? candidates.first.content.parts.map((p) => p.text).join('') : ''";
-
-List<DslWidget> _selectableChip(
-  String label, {
-  required String name,
-  required String stateField,
-  required String value,
-}) => [
-  Button(
-    label,
-    name: '${name}Active',
-    color: Colors.primary,
-    textColor: Colors.hex(0xFFFFFFFF),
-    borderRadius: 20,
-    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-    visible: Equals(State(stateField), value),
-    onTap: SetState(stateField, value),
-  ),
-  Button(
-    label,
-    name: name,
-    variant: ButtonVariant.outlined,
-    borderRadius: 20,
-    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-    visible: Not(Equals(State(stateField), value)),
-    onTap: SetState(stateField, value),
-  ),
-];
-
 void _hideAppBar(dynamic page, ProjectPageHandle handle, String title) {
   final appBar = handle.widgets.byPath('${handle.name}.appBar[0]').single;
   page.ensureReplaced(
@@ -288,59 +258,176 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
 ''',
   );
 
+  final aiIngredient = app.struct('AiIngredient', {
+    'name': string,
+    'quantity': double_,
+    'unit': string,
+  });
+  final aiRecipe = app.struct('AiRecipe', {
+    'title': string,
+    'description': string,
+    'servings': int_,
+    'ingredients': listOf(aiIngredient),
+    'steps': listOf(string),
+  });
+  final aiRecipeResponse = app.struct('AiRecipeResponse', {
+    'status': string,
+    'message': string,
+    'recipe': aiRecipe,
+  });
+  final aiScanIngredient = app.struct('AiScanIngredient', {
+    'name': string,
+    'normalizedName': string,
+    'confidence': double_,
+  });
+  final aiScanResponse = app.struct('AiScanResponse', {
+    'status': string,
+    'ingredients': listOf(aiScanIngredient),
+  });
+
+  final buildRecipeRequest = app.customFunction(
+    'buildRecipeRequestJson',
+    args: {'ingredientsText': string, 'servings': string},
+    returns: string,
+    description:
+        'Builds the structured /generate-recipe JSON body from pantry ingredient text.',
+    code: r'''
+final parts = (ingredientsText ?? '')
+    .split(',')
+    .map((e) => e.trim())
+    .where((e) => e.isNotEmpty);
+final list = <Map<String, dynamic>>[];
+for (final part in parts) {
+  var name = part;
+  var qtyText = '';
+  final paren = RegExp(r'^(.*)\(([^)]*)\)$').firstMatch(part);
+  if (paren != null) {
+    name = paren.group(1)!.trim();
+    qtyText = paren.group(2)!.trim();
+  }
+  final core = qtyText.split('·').first.trim();
+  double? quantity;
+  String? unit;
+  var quantityType = 'unknown';
+  if (core.isNotEmpty) {
+    final m = RegExp(r'^([0-9]+(?:\.[0-9]+)?)\s*(.*)$').firstMatch(core);
+    if (m != null) {
+      quantity = double.tryParse(m.group(1)!);
+      unit = m.group(2)!.trim();
+      if (unit!.isEmpty) unit = 'pieces';
+      const household = ['pcs','pc','piece','pieces','handful','pinch','slice','slices','clove','cloves','can','cans','bunch','bunches'];
+      quantityType = household.contains(unit.toLowerCase()) ? 'household' : 'measured';
+    } else {
+      unit = core;
+      quantityType = 'household';
+    }
+  }
+  if (name.isEmpty) continue;
+  list.add({
+    'name': name,
+    'quantity': quantityType == 'unknown' ? null : quantity,
+    'unit': quantityType == 'unknown' ? null : unit,
+    'quantityType': quantityType,
+  });
+}
+final n = (int.tryParse((servings ?? '').trim()) ?? 2).clamp(1, 12);
+return jsonEncode({'servings': n, 'ingredients': list});
+''',
+  );
+
+  final formatRecipe = app.customFunction(
+    'formatRecipeEnvelope',
+    args: {'raw': aiRecipeResponse},
+    returns: string,
+    description:
+        'Turns the Worker recipe envelope into readable recipe text for the UI.',
+    code: r'''
+try {
+  if (raw == null) return 'AI response could not be read. Please try again.';
+  final status = raw.status;
+  if (status == 'insufficient_ingredients') {
+    return raw.message ?? 'Not enough ingredients for a practical recipe.';
+  }
+  if (status != 'success') {
+    return 'AI error: ' + (raw.message ?? 'Please try again.');
+  }
+  final r = raw.recipe;
+  if (r == null) return 'AI response could not be read. Please try again.';
+  final b = StringBuffer();
+  b.writeln('Title: ' + (r.title ?? 'AI Recipe'));
+  final desc = r.description ?? '';
+  if (desc.isNotEmpty) b.writeln(desc);
+  b.writeln('Servings: ' + (r.servings ?? 2).toString());
+  b.writeln('Ingredients:');
+  for (final i in (r.ingredients ?? [])) {
+    final q = i.quantity == null ? '' : i.quantity.toString();
+    final u = i.unit ?? '';
+    b.writeln('- ' + (i.name ?? '') + (q.isEmpty ? '' : ' ' + q + ' ' + u));
+  }
+  b.writeln('Steps:');
+  var n = 1;
+  for (final s in (r.steps ?? [])) {
+    b.writeln(n.toString() + '. ' + s);
+    n++;
+  }
+  return b.toString().trim();
+} catch (e) {
+  return 'AI response could not be read. Please try again.';
+}
+''',
+  );
+
+  final formatScan = app.customFunction(
+    'formatScanEnvelope',
+    args: {'raw': aiScanResponse},
+    returns: string,
+    description: 'Turns the Worker scan envelope into a comma-separated name list.',
+    code: r'''
+try {
+  if (raw == null || raw.status != 'success') return '';
+  final items = raw.ingredients ?? [];
+  return items
+      .map((e) => e.name ?? '')
+      .where((e) => e.isNotEmpty)
+      .join(', ');
+} catch (e) {
+  return '';
+}
+''',
+  );
+
+  final authTokenFn = app.customFunction(
+    'currentAuthToken',
+    returns: string,
+    description:
+        'Returns the current Firebase ID token for authenticated API calls.',
+    code: 'return currentJwtToken;',
+  );
+
   final proxyRecipe = Endpoint.post(
-    'ProxyRecipe',
-    _workerUrl,
-    variables: {'prompt': string},
-    headers: const {'Content-Type': 'application/json'},
-    body: const {
-      'generationConfig': {
-        'maxOutputTokens': 800,
-        'temperature': 0.3,
-      },
-      'contents': [
-        {
-          'parts': [
-            {
-              'text':
-                  'Return ONLY a concise plain-text recipe for: <prompt>. NO greeting, NO intro, NO outro, NO markdown (#, *, **, ---). Use exact format:\\nTitle: <dish name>\\nTime: <e.g. 10 mins>\\nIngredients:\\n- <item>\\nSteps:\\n1. <step>',
-            },
-          ],
-        },
-      ],
+    'AiRecipeProxy',
+    '$_workerUrl/generate-recipe',
+    variables: {'requestBody': string, 'authToken': string},
+    headers: const {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer <authToken>',
     },
-    response: ff.Structs.geminiResponse,
+    bodyText: '<requestBody>',
+    bodyType: HttpBodyType.json,
+    response: aiRecipeResponse,
   );
   app.api(proxyRecipe);
 
   final proxyScan = Endpoint.post(
-    'ProxyScan',
-    _workerUrl,
-    variables: {'imageBase64': string},
-    headers: const {'Content-Type': 'application/json'},
-    body: const {
-      'generationConfig': {
-        'maxOutputTokens': 120,
-        'temperature': 0.2,
-      },
-      'contents': [
-        {
-          'parts': [
-            {
-              'text':
-                  'List ONLY the food ingredients visible in this photo as a short comma-separated list (e.g., eggs, garlic, tomatoes). No extra text.',
-            },
-            {
-              'inline_data': {
-                'mime_type': 'image/jpeg',
-                'data': '<imageBase64>',
-              },
-            },
-          ],
-        },
-      ],
+    'AiScanProxy',
+    '$_workerUrl/scan-ingredients',
+    variables: {'imageBase64': string, 'authToken': string},
+    headers: const {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer <authToken>',
     },
-    response: ff.Structs.geminiResponse,
+    body: const {'imageBase64': '<imageBase64>', 'mimeType': 'image/jpeg'},
+    response: aiScanResponse,
   );
   app.api(proxyScan);
 
@@ -927,36 +1014,12 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
               ],
             ),
 
-            // Category Filter Chips with Selected State
-            Row(
-              scrollable: true,
-              spacing: 8,
-              children: [
-                ..._selectableChip(
-                  'All',
-                  name: 'FilterAllButton',
-                  stateField: 'activeCategory',
-                  value: 'All',
-                ),
-                ..._selectableChip(
-                  'Produce',
-                  name: 'FilterProduceButton',
-                  stateField: 'activeCategory',
-                  value: 'Produce',
-                ),
-                ..._selectableChip(
-                  'Dairy',
-                  name: 'FilterDairyButton',
-                  stateField: 'activeCategory',
-                  value: 'Dairy',
-                ),
-                ..._selectableChip(
-                  'Protein',
-                  name: 'FilterProteinButton',
-                  stateField: 'activeCategory',
-                  value: 'Protein',
-                ),
-              ],
+            // Category Filter
+            Dropdown(
+              options: const ['All', 'Produce', 'Dairy', 'Protein'],
+              label: 'Filter by category',
+              value: State('activeCategory'),
+              onChanged: SetState('activeCategory', const WidgetValue()),
             ),
 
             // Add Ingredient Bottom-Sheet Card
@@ -1033,36 +1096,15 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                     ),
                     onChanged: SetState('pantryQtyInput', const TextValue()),
                   ),
-                  Text(
-                    'Category',
-                    style: Styles.labelSmall,
-                    color: Colors.secondaryText,
+                  Dropdown(
+                    options: const ['Produce', 'Dairy', 'Protein'],
+                    label: 'Category',
+                    value: State('pantryCategoryInput'),
                     visible: Not(State('isEditingPantry')),
-                  ),
-                  Row(
-                    scrollable: true,
-                    spacing: 8,
-                    visible: Not(State('isEditingPantry')),
-                    children: [
-                      ..._selectableChip(
-                        'Produce',
-                        name: 'AddCatProduce',
-                        stateField: 'pantryCategoryInput',
-                        value: 'Produce',
-                      ),
-                      ..._selectableChip(
-                        'Dairy',
-                        name: 'AddCatDairy',
-                        stateField: 'pantryCategoryInput',
-                        value: 'Dairy',
-                      ),
-                      ..._selectableChip(
-                        'Protein',
-                        name: 'AddCatProtein',
-                        stateField: 'pantryCategoryInput',
-                        value: 'Protein',
-                      ),
-                    ],
+                    onChanged: SetState(
+                      'pantryCategoryInput',
+                      const WidgetValue(),
+                    ),
                   ),
                   Button(
                     'Add to pantry',
@@ -1433,16 +1475,13 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                                   ),
                                 },
                               ),
+                              'authToken': CustomFunction(authTokenFn, args: const {}),
                             },
                             onSuccess: (res) => [
                               SetState(ff.Pages.scanPage.state.isBusy, false),
                               SetState(
                                 ff.Pages.scanPage.state.detectedItems,
-                                CodeExpression(
-                                  _extractPartsExpr,
-                                  args: {'candidates': res['candidates']},
-                                  returns: string,
-                                ),
+                                CustomFunction(formatScan, args: {'raw': res}),
                               ),
                               Snackbar('Ingredients detected!'),
                             ],
@@ -1525,17 +1564,22 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                         proxyRecipe,
                         outputAs: 'centerProxyRecipeRes',
                         params: {
-                          'prompt': State(ff.Pages.scanPage.state.detectedItems),
+                          'requestBody': CustomFunction(
+                            buildRecipeRequest,
+                            args: {
+                              'ingredientsText': State(
+                                ff.Pages.scanPage.state.detectedItems,
+                              ),
+                              'servings': '2',
+                            },
+                          ),
+                          'authToken': CustomFunction(authTokenFn, args: const {}),
                         },
                         onSuccess: (res) => [
                           SetState(ff.Pages.scanPage.state.isBusy, false),
                           SetState(
                             ff.Pages.scanPage.state.recipeOutput,
-                            CodeExpression(
-                              _extractPartsExpr,
-                              args: {'candidates': res['candidates']},
-                              returns: string,
-                            ),
+                            CustomFunction(formatRecipe, args: {'raw': res}),
                           ),
                         ],
                         onFailure: [
@@ -1770,6 +1814,7 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                                       ),
                                     },
                                   ),
+                                  'authToken': CustomFunction(authTokenFn, args: const {}),
                                 },
                                 onSuccess: (res) => [
                                   SetState(
@@ -1778,11 +1823,7 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                                   ),
                                   SetState(
                                     ff.Pages.aiChefPage.state.scannedIngredients,
-                                    CodeExpression(
-                                      _extractPartsExpr,
-                                      args: {'candidates': res['candidates']},
-                                      returns: string,
-                                    ),
+                                    CustomFunction(formatScan, args: {'raw': res}),
                                   ),
                                   Snackbar('Detected ingredients loaded!'),
                                 ],
@@ -1901,58 +1942,26 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                   style: Styles.labelSmall,
                   color: Colors.secondaryText,
                 ),
-                Row(
-                  scrollable: true,
-                  spacing: 8,
-                  children: [
-                    ..._selectableChip(
-                      'Under 15 min',
-                      name: 'Time15Button',
-                      stateField: 'selectedTime',
-                      value: 'Under 15 min',
-                    ),
-                    ..._selectableChip(
-                      '30 min',
-                      name: 'Time30Button',
-                      stateField: 'selectedTime',
-                      value: '30 min',
-                    ),
-                    ..._selectableChip(
-                      'Any time',
-                      name: 'TimeAnyButton',
-                      stateField: 'selectedTime',
-                      value: 'Any time',
-                    ),
-                  ],
+                Dropdown(
+                  options: const ['Under 15 min', '30 min', 'Any time'],
+                  value: State(ff.Pages.aiChefPage.state.selectedTime),
+                  onChanged: SetState(
+                    ff.Pages.aiChefPage.state.selectedTime,
+                    const WidgetValue(),
+                  ),
                 ),
                 Text(
                   'DIET & MEAL',
                   style: Styles.labelSmall,
                   color: Colors.secondaryText,
                 ),
-                Row(
-                  scrollable: true,
-                  spacing: 8,
-                  children: [
-                    ..._selectableChip(
-                      'Vegetarian',
-                      name: 'DietVegButton',
-                      stateField: 'selectedDiet',
-                      value: 'Vegetarian',
-                    ),
-                    ..._selectableChip(
-                      'High protein',
-                      name: 'DietProteinButton',
-                      stateField: 'selectedDiet',
-                      value: 'High protein',
-                    ),
-                    ..._selectableChip(
-                      'Dinner',
-                      name: 'DietDinnerButton',
-                      stateField: 'selectedDiet',
-                      value: 'Dinner',
-                    ),
-                  ],
+                Dropdown(
+                  options: const ['Vegetarian', 'High protein', 'Dinner'],
+                  value: State(ff.Pages.aiChefPage.state.selectedDiet),
+                  onChanged: SetState(
+                    ff.Pages.aiChefPage.state.selectedDiet,
+                    const WidgetValue(),
+                  ),
                 ),
               ],
             ),
@@ -1982,17 +1991,16 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                   proxyRecipe,
                   outputAs: 'proxyChefRes',
                   params: {
-                    'prompt': CodeExpression(
-                      r"'Ingredients: ' + (ingredients ?? '') + '. Cooking time: ' + (time ?? '') + '. Preference: ' + (diet ?? '')",
+                    'requestBody': CustomFunction(
+                      buildRecipeRequest,
                       args: {
-                        'ingredients': State(
+                        'ingredientsText': State(
                           ff.Pages.aiChefPage.state.scannedIngredients,
                         ),
-                        'time': State(ff.Pages.aiChefPage.state.selectedTime),
-                        'diet': State(ff.Pages.aiChefPage.state.selectedDiet),
+                        'servings': '2',
                       },
-                      returns: string,
                     ),
+                    'authToken': CustomFunction(authTokenFn, args: const {}),
                   },
                   onSuccess: (res) => [
                     SetState(ff.Pages.aiChefPage.state.isGenerating, false),
@@ -2002,11 +2010,7 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
                     ),
                     SetState(
                       ff.Pages.aiChefPage.state.generatedRecipeText,
-                      CodeExpression(
-                        _extractPartsExpr,
-                        args: {'candidates': res['candidates']},
-                        returns: string,
-                      ),
+                      CustomFunction(formatRecipe, args: {'raw': res}),
                     ),
                   ],
                   onFailure: [

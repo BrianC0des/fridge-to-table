@@ -74,7 +74,7 @@ abstract final class AiChefPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_fovrg6q7",
+                  key: "Text_7t24r23e",
                   type: "Text",
                   path: "AiChefPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -98,13 +98,13 @@ abstract final class AiChefPageWidgets {
                 name: "AiChefScrollColumn",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Row_r6qtswt7",
+                    key: "Row_4hzxsfac",
                     type: "Row",
                     path: "AiChefPage.body[0].children[0].children[0]",
                     name: "Row",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "IconButton_qxecjptl",
+                        key: "IconButton_79zylsyd",
                         type: "IconButton",
                         path: "AiChefPage.body[0].children[0].children[0].children[0]",
                         name: "IconButton",
@@ -113,20 +113,20 @@ abstract final class AiChefPageWidgets {
                         ],
                       ),
                       ffai.ProjectWidgetHandle(
-                        key: "Column_hh03xx0f",
+                        key: "Column_lvglpe9p",
                         type: "Column",
                         path: "AiChefPage.body[0].children[0].children[0].children[1]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_x6mp9ibw",
+                            key: "Text_npgd1hcy",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[0].children[1].children[0]",
                             name: "Text",
                             text: "PERSONAL RECIPE GENERATOR",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_fzuocttw",
+                            key: "Text_k9xmm5lv",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[0].children[1].children[1]",
                             name: "Text",
@@ -137,25 +137,25 @@ abstract final class AiChefPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_5uv2al8h",
+                    key: "Container_xyiyu6ci",
                     type: "Container",
                     path: "AiChefPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Row_e9s141gh",
+                        key: "Row_1yghocw1",
                         type: "Row",
                         path: "AiChefPage.body[0].children[0].children[1].children[0]",
                         name: "Row",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Container_eqppa1jf",
+                            key: "Container_ccuo2v46",
                             type: "Container",
                             path: "AiChefPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Container",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Icon_krpfs7ik",
+                                key: "Icon_cb1c6c6d",
                                 type: "Icon",
                                 path: "AiChefPage.body[0].children[0].children[1].children[0].children[0].children[0]",
                                 name: "Icon",
@@ -163,20 +163,20 @@ abstract final class AiChefPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Column_jfnsl4p6",
+                            key: "Column_zabh7ste",
                             type: "Column",
                             path: "AiChefPage.body[0].children[0].children[1].children[0].children[1]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_0lk6bsxs",
+                                key: "Text_wwmyaytm",
                                 type: "Text",
                                 path: "AiChefPage.body[0].children[0].children[1].children[0].children[1].children[0]",
                                 name: "Text",
                                 text: "Let’s cook with what you have",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_yucpgdaz",
+                                key: "Text_3j0rwvsl",
                                 type: "Text",
                                 path: "AiChefPage.body[0].children[0].children[1].children[0].children[1].children[1]",
                                 name: "Text",
@@ -189,32 +189,32 @@ abstract final class AiChefPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_5j0is0tt",
+                    key: "Container_mp9pei9t",
                     type: "Container",
                     path: "AiChefPage.body[0].children[0].children[2]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_40qq7fbz",
+                        key: "Column_mqmfkc51",
                         type: "Column",
                         path: "AiChefPage.body[0].children[0].children[2].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_68ww1udr",
+                            key: "Text_1f3l7azn",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[2].children[0].children[0]",
                             name: "Text",
                             text: "Selected ingredients",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Row_ju7al8c4",
+                            key: "Row_o4hdz81o",
                             type: "Row",
                             path: "AiChefPage.body[0].children[0].children[2].children[0].children[1]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Button_fybq13ts",
+                                key: "Button_5h2bpxnq",
                                 type: "Button",
                                 path: "AiChefPage.body[0].children[0].children[2].children[0].children[1].children[0]",
                                 name: "ScanIngredientsButton",
@@ -224,7 +224,7 @@ abstract final class AiChefPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Button_3s8ukm69",
+                                key: "Button_sd71u4px",
                                 type: "Button",
                                 path: "AiChefPage.body[0].children[0].children[2].children[0].children[1].children[1]",
                                 name: "UseMyPantryButton",
@@ -236,7 +236,7 @@ abstract final class AiChefPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_eqqhm4i0",
+                            key: "TextField_ruox4hxt",
                             type: "TextField",
                             path: "AiChefPage.body[0].children[0].children[2].children[0].children[2]",
                             name: "AiIngredientsField",
@@ -246,25 +246,25 @@ abstract final class AiChefPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Container_qt5490xe",
+                            key: "Container_oq3tjag2",
                             type: "Container",
                             path: "AiChefPage.body[0].children[0].children[2].children[0].children[3]",
                             name: "Container",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Row_48ldg0ur",
+                                key: "Row_hx3iiu3t",
                                 type: "Row",
                                 path: "AiChefPage.body[0].children[0].children[2].children[0].children[3].children[0]",
                                 name: "Row",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_7ze43edk",
+                                    key: "Text_h9cfwexp",
                                     type: "Text",
                                     path: "AiChefPage.body[0].children[0].children[2].children[0].children[3].children[0].children[0]",
                                     name: "Text",
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "IconButton_5egec287",
+                                    key: "IconButton_8x8ckmxg",
                                     type: "IconButton",
                                     path: "AiChefPage.body[0].children[0].children[2].children[0].children[3].children[0].children[1]",
                                     name: "IconButton",
@@ -281,172 +281,54 @@ abstract final class AiChefPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Text_stgh3v8y",
+                    key: "Text_ehupfgdz",
                     type: "Text",
                     path: "AiChefPage.body[0].children[0].children[3]",
                     name: "Text",
                     text: "Make it your way",
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_eh7ry6du",
+                    key: "Container_6xdtnc1g",
                     type: "Container",
                     path: "AiChefPage.body[0].children[0].children[4]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_gn8jak45",
+                        key: "Column_a215pxg9",
                         type: "Column",
                         path: "AiChefPage.body[0].children[0].children[4].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_e1ybpn8a",
+                            key: "Text_rnrs9nu9",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[4].children[0].children[0]",
                             name: "Text",
                             text: "COOKING TIME",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Row_uwvjhoqo",
-                            type: "Row",
+                            key: "DropDown_nv80iuaq",
+                            type: "DropDown",
                             path: "AiChefPage.body[0].children[0].children[4].children[0].children[1]",
-                            name: "Row",
-                            children: <ffai.ProjectWidgetHandle>[
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_4ek9pfc1",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[1].children[0]",
-                                name: "Time15ButtonActive",
-                                text: "Under 15 min",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_49jr2dve",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[1].children[1]",
-                                name: "Time15Button",
-                                text: "Under 15 min",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_4g0hktpa",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[1].children[2]",
-                                name: "Time30ButtonActive",
-                                text: "30 min",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_q5di24v0",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[1].children[3]",
-                                name: "Time30Button",
-                                text: "30 min",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_g4ffpbkf",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[1].children[4]",
-                                name: "TimeAnyButtonActive",
-                                text: "Any time",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_y56hy689",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[1].children[5]",
-                                name: "TimeAnyButton",
-                                text: "Any time",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
+                            name: "Dropdown",
+                            triggers: const <String>[
+                              "ON_FORM_WIDGET_SELECTED",
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_r0vgi0zv",
+                            key: "Text_d0w79i3v",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[4].children[0].children[2]",
                             name: "Text",
                             text: "DIET & MEAL",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Row_g3iyighl",
-                            type: "Row",
+                            key: "DropDown_sw3k6q2e",
+                            type: "DropDown",
                             path: "AiChefPage.body[0].children[0].children[4].children[0].children[3]",
-                            name: "Row",
-                            children: <ffai.ProjectWidgetHandle>[
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_t16148pk",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[3].children[0]",
-                                name: "DietVegButtonActive",
-                                text: "Vegetarian",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_xv90ph3w",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[3].children[1]",
-                                name: "DietVegButton",
-                                text: "Vegetarian",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_ty9p5ya6",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[3].children[2]",
-                                name: "DietProteinButtonActive",
-                                text: "High protein",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_0rkrcjen",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[3].children[3]",
-                                name: "DietProteinButton",
-                                text: "High protein",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_1hkmrlu8",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[3].children[4]",
-                                name: "DietDinnerButtonActive",
-                                text: "Dinner",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
-                              ffai.ProjectWidgetHandle(
-                                key: "Button_vm474yyx",
-                                type: "Button",
-                                path: "AiChefPage.body[0].children[0].children[4].children[0].children[3].children[5]",
-                                name: "DietDinnerButton",
-                                text: "Dinner",
-                                triggers: const <String>[
-                                  "ON_TAP",
-                                ],
-                              ),
+                            name: "Dropdown",
+                            triggers: const <String>[
+                              "ON_FORM_WIDGET_SELECTED",
                             ],
                           ),
                         ],
@@ -454,7 +336,7 @@ abstract final class AiChefPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Button_y4wf2g0n",
+                    key: "Button_ib3tahtl",
                     type: "Button",
                     path: "AiChefPage.body[0].children[0].children[5]",
                     name: "GenerateRecipeButton",
@@ -464,25 +346,25 @@ abstract final class AiChefPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_ly98ndga",
+                    key: "Container_ekc2txig",
                     type: "Container",
                     path: "AiChefPage.body[0].children[0].children[6]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_mfad22yk",
+                        key: "Column_dsnug8v0",
                         type: "Column",
                         path: "AiChefPage.body[0].children[0].children[6].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "ProgressBar_q8br8dvp",
+                            key: "ProgressBar_e2vjp7r3",
                             type: "ProgressBar",
                             path: "AiChefPage.body[0].children[0].children[6].children[0].children[0]",
                             name: "ProgressBar",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_zwgqowgw",
+                            key: "Text_ghvtnso6",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[6].children[0].children[1]",
                             name: "Text",
@@ -493,25 +375,25 @@ abstract final class AiChefPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_z1fooqby",
+                    key: "Container_qjxzofuf",
                     type: "Container",
                     path: "AiChefPage.body[0].children[0].children[7]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_ui3hoztc",
+                        key: "Column_gikpu3xh",
                         type: "Column",
                         path: "AiChefPage.body[0].children[0].children[7].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_27nndpep",
+                            key: "Text_6zfq1u9e",
                             type: "Text",
                             path: "AiChefPage.body[0].children[0].children[7].children[0].children[0]",
                             name: "Text",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_eh6460ai",
+                            key: "Button_ggpj5qao",
                             type: "Button",
                             path: "AiChefPage.body[0].children[0].children[7].children[0].children[1]",
                             name: "SaveAiRecipeButton",

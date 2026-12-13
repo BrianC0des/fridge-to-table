@@ -44,7 +44,7 @@ abstract final class ShoppingListPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_agto0l48",
+                  key: "Text_vsn4qerb",
                   type: "Text",
                   path: "ShoppingListPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -62,26 +62,26 @@ abstract final class ShoppingListPageWidgets {
             name: "ShoppingBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_86hj4138",
+                key: "Column_7kymy36x",
                 type: "Column",
                 path: "ShoppingListPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Column_6qbjjbab",
+                    key: "Column_jjdwl47q",
                     type: "Column",
                     path: "ShoppingListPage.body[0].children[0].children[0]",
                     name: "Column",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Text_iqzjcns6",
+                        key: "Text_jbgbwtl9",
                         type: "Text",
                         path: "ShoppingListPage.body[0].children[0].children[0].children[0]",
                         name: "Text",
                         text: "WEEKLY ESSENTIALS",
                       ),
                       ffai.ProjectWidgetHandle(
-                        key: "Text_3o2e9od8",
+                        key: "Text_iooofiux",
                         type: "Text",
                         path: "ShoppingListPage.body[0].children[0].children[0].children[1]",
                         name: "Text",
@@ -90,32 +90,32 @@ abstract final class ShoppingListPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_o8w5ixue",
+                    key: "Container_6wdczrpb",
                     type: "Container",
                     path: "ShoppingListPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_d97zwkyy",
+                        key: "Column_op6p9j4i",
                         type: "Column",
                         path: "ShoppingListPage.body[0].children[0].children[1].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Row_cor3t61j",
+                            key: "Row_438g0qnk",
                             type: "Row",
                             path: "ShoppingListPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_nf2d8715",
+                                key: "Text_c02zzc3d",
                                 type: "Text",
                                 path: "ShoppingListPage.body[0].children[0].children[1].children[0].children[0].children[0]",
                                 name: "Text",
                                 text: "Kitchen Restock Progress",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_9vgo7t4r",
+                                key: "Text_aikuoqpe",
                                 type: "Text",
                                 path: "ShoppingListPage.body[0].children[0].children[1].children[0].children[0].children[1]",
                                 name: "Text",
@@ -124,13 +124,13 @@ abstract final class ShoppingListPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Container_rmdm62ih",
+                            key: "Container_ei4s5dm7",
                             type: "Container",
                             path: "ShoppingListPage.body[0].children[0].children[1].children[0].children[1]",
                             name: "Container",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_k9p8x6kg",
+                            key: "Text_5qgqzj1p",
                             type: "Text",
                             path: "ShoppingListPage.body[0].children[0].children[1].children[0].children[2]",
                             name: "Text",
@@ -141,19 +141,19 @@ abstract final class ShoppingListPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_5i536v54",
+                    key: "Container_9gaac48j",
                     type: "Container",
                     path: "ShoppingListPage.body[0].children[0].children[2]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Row_zg0c6yru",
+                        key: "Row_aotm9oe0",
                         type: "Row",
                         path: "ShoppingListPage.body[0].children[0].children[2].children[0]",
                         name: "Row",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_bj97e3lp",
+                            key: "TextField_3q42q7jk",
                             type: "TextField",
                             path: "ShoppingListPage.body[0].children[0].children[2].children[0].children[0]",
                             name: "ShoppingItemField",
@@ -163,7 +163,7 @@ abstract final class ShoppingListPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_924ju7wk",
+                            key: "Button_ed10jio5",
                             type: "Button",
                             path: "ShoppingListPage.body[0].children[0].children[2].children[0].children[1]",
                             name: "AddShoppingItemButton",
@@ -177,31 +177,31 @@ abstract final class ShoppingListPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "ListView_f8qlzjzb",
+                    key: "ListView_l17hupzv",
                     type: "ListView",
                     path: "ShoppingListPage.body[0].children[0].children[3]",
                     name: "ShoppingListView",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Container_t336mx0u",
+                        key: "Container_clgcsywr",
                         type: "Container",
                         path: "ShoppingListPage.body[0].children[0].children[3].children[0]",
                         name: "Container",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Row_m2h3ibq2",
+                            key: "Row_dj58ekkk",
                             type: "Row",
                             path: "ShoppingListPage.body[0].children[0].children[3].children[0].children[0]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Row_9j0heoll",
+                                key: "Row_izr5g5y2",
                                 type: "Row",
                                 path: "ShoppingListPage.body[0].children[0].children[3].children[0].children[0].children[0]",
                                 name: "Checkbox Row",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Checkbox_5ezus1h8",
+                                    key: "Checkbox_dijdr3pl",
                                     type: "Checkbox",
                                     path: "ShoppingListPage.body[0].children[0].children[3].children[0].children[0].children[0].children[0]",
                                     name: "Checkbox",
@@ -211,13 +211,13 @@ abstract final class ShoppingListPageWidgets {
                                     ],
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Container_8h5up9ys",
+                                    key: "Container_znji11cr",
                                     type: "Container",
                                     path: "ShoppingListPage.body[0].children[0].children[3].children[0].children[0].children[0].children[1]",
                                     name: "Label Spacer",
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_820hhjbl",
+                                    key: "Text_zsiaoj7l",
                                     type: "Text",
                                     path: "ShoppingListPage.body[0].children[0].children[3].children[0].children[0].children[0].children[2]",
                                     name: "Label Text",
@@ -225,7 +225,7 @@ abstract final class ShoppingListPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "IconButton_xbw7t8z1",
+                                key: "IconButton_utmikgji",
                                 type: "IconButton",
                                 path: "ShoppingListPage.body[0].children[0].children[3].children[0].children[0].children[1]",
                                 name: "IconButton",

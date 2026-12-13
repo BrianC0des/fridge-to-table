@@ -17,6 +17,52 @@ abstract final class Enums {
 }
 
 abstract final class Structs {
+  static final ffai.StructHandle aiIngredient = ffai.StructHandle.lazy(
+    "AiIngredient",
+    () => <String, ffai.DslType>{
+      "name": ffai.string,
+      "quantity": ffai.double_,
+      "unit": ffai.string,
+    },
+    description: ffai.generatedProjectStructDescription,
+  );
+  static final ffai.StructHandle aiRecipe = ffai.StructHandle.lazy(
+    "AiRecipe",
+    () => <String, ffai.DslType>{
+      "description": ffai.string,
+      "ingredients": ffai.listOf(Structs.aiIngredient),
+      "servings": ffai.int_,
+      "steps": ffai.listOf(ffai.string),
+      "title": ffai.string,
+    },
+    description: ffai.generatedProjectStructDescription,
+  );
+  static final ffai.StructHandle aiRecipeResponse = ffai.StructHandle.lazy(
+    "AiRecipeResponse",
+    () => <String, ffai.DslType>{
+      "message": ffai.string,
+      "recipe": Structs.aiRecipe,
+      "status": ffai.string,
+    },
+    description: ffai.generatedProjectStructDescription,
+  );
+  static final ffai.StructHandle aiScanIngredient = ffai.StructHandle.lazy(
+    "AiScanIngredient",
+    () => <String, ffai.DslType>{
+      "confidence": ffai.double_,
+      "name": ffai.string,
+      "normalizedName": ffai.string,
+    },
+    description: ffai.generatedProjectStructDescription,
+  );
+  static final ffai.StructHandle aiScanResponse = ffai.StructHandle.lazy(
+    "AiScanResponse",
+    () => <String, ffai.DslType>{
+      "ingredients": ffai.listOf(Structs.aiScanIngredient),
+      "status": ffai.string,
+    },
+    description: ffai.generatedProjectStructDescription,
+  );
   static final ffai.StructHandle geminiCandidate = ffai.StructHandle.lazy(
     "GeminiCandidate",
     () => <String, ffai.DslType>{
@@ -67,6 +113,11 @@ abstract final class Structs {
     description: ffai.generatedProjectStructDescription,
   );
   static final all = <ffai.StructHandle>[
+    aiIngredient,
+    aiRecipe,
+    aiRecipeResponse,
+    aiScanIngredient,
+    aiScanResponse,
     geminiCandidate,
     geminiContent,
     geminiPart,
@@ -116,7 +167,11 @@ abstract final class CustomWidgets {
 
 abstract final class CustomCode {
   static const functions = <String>[
+    "buildRecipeRequestJson",
+    "currentAuthToken",
     "extractRecipeTitle",
+    "formatRecipeEnvelope",
+    "formatScanEnvelope",
     "matchesPantryCategory",
     "pantryItemsToText",
     "uploadedFileToBase64",
