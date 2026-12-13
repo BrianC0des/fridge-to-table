@@ -92,7 +92,7 @@ abstract final class PantryPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_mrmgtadf",
+                  key: "Text_kuk09uk8",
                   type: "Text",
                   path: "PantryPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -110,32 +110,32 @@ abstract final class PantryPageWidgets {
             name: "PantryBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_2z1gdzon",
+                key: "Column_ihgppuvx",
                 type: "Column",
                 path: "PantryPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Row_xkjno52m",
+                    key: "Row_fioomubc",
                     type: "Row",
                     path: "PantryPage.body[0].children[0].children[0]",
                     name: "Row",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_wrvmfr5c",
+                        key: "Column_ft4s5vpj",
                         type: "Column",
                         path: "PantryPage.body[0].children[0].children[0].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_w2yub8hh",
+                            key: "Text_5ganl60l",
                             type: "Text",
                             path: "PantryPage.body[0].children[0].children[0].children[0].children[0]",
                             name: "Text",
                             text: "GOOD AFTERNOON, CHEF",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_0gl9wpp7",
+                            key: "Text_2q00g9y9",
                             type: "Text",
                             path: "PantryPage.body[0].children[0].children[0].children[0].children[1]",
                             name: "Text",
@@ -144,7 +144,7 @@ abstract final class PantryPageWidgets {
                         ],
                       ),
                       ffai.ProjectWidgetHandle(
-                        key: "Container_1s72jg64",
+                        key: "Container_ded1aejv",
                         type: "Container",
                         path: "PantryPage.body[0].children[0].children[0].children[1]",
                         name: "Container",
@@ -153,7 +153,7 @@ abstract final class PantryPageWidgets {
                         ],
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_reouciev",
+                            key: "Text_aaolhn8h",
                             type: "Text",
                             path: "PantryPage.body[0].children[0].children[0].children[1].children[0]",
                             name: "Text",
@@ -164,39 +164,39 @@ abstract final class PantryPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_ano1xt4c",
+                    key: "Container_r7swgnfo",
                     type: "Container",
                     path: "PantryPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Row_9ldiprdw",
+                        key: "Row_31ok55rg",
                         type: "Row",
                         path: "PantryPage.body[0].children[0].children[1].children[0]",
                         name: "Row",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Column_qin9stcr",
+                            key: "Column_kxdlu8pw",
                             type: "Column",
                             path: "PantryPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_0rc01esn",
+                                key: "Text_g9g8gudi",
                                 type: "Text",
                                 path: "PantryPage.body[0].children[0].children[1].children[0].children[0].children[0]",
                                 name: "Text",
                                 text: "YOUR PANTRY",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_df6xwto1",
+                                key: "Text_clozhjrc",
                                 type: "Text",
                                 path: "PantryPage.body[0].children[0].children[1].children[0].children[0].children[1]",
                                 name: "Text",
                                 text: "Fresh Kitchen Stock",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_zww625rc",
+                                key: "Text_e3xgag82",
                                 type: "Text",
                                 path: "PantryPage.body[0].children[0].children[1].children[0].children[0].children[2]",
                                 name: "Text",
@@ -209,20 +209,20 @@ abstract final class PantryPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Row_7tky4jqf",
+                    key: "Row_pvgmybyi",
                     type: "Row",
                     path: "PantryPage.body[0].children[0].children[2]",
                     name: "Row",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Text_xvfkkf7m",
+                        key: "Text_gh7zmdfr",
                         type: "Text",
                         path: "PantryPage.body[0].children[0].children[2].children[0]",
                         name: "Text",
                         text: "Your ingredients",
                       ),
                       ffai.ProjectWidgetHandle(
-                        key: "Button_hrzsf85q",
+                        key: "Button_c218063b",
                         type: "Button",
                         path: "PantryPage.body[0].children[0].children[2].children[1]",
                         name: "OpenAddIngredientSheetButton",
@@ -234,7 +234,7 @@ abstract final class PantryPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "DropDown_9fge2n52",
+                    key: "DropDown_iq1n5qgy",
                     type: "DropDown",
                     path: "PantryPage.body[0].children[0].children[3]",
                     name: "Dropdown",
@@ -243,45 +243,45 @@ abstract final class PantryPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_q512cdpx",
+                    key: "Container_n7x49zla",
                     type: "Container",
                     path: "PantryPage.body[0].children[0].children[4]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_oo7k9nyt",
+                        key: "Column_tzzgogdy",
                         type: "Column",
                         path: "PantryPage.body[0].children[0].children[4].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Row_mp40sk6w",
+                            key: "Row_h4tz7oo6",
                             type: "Row",
                             path: "PantryPage.body[0].children[0].children[4].children[0].children[0]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Column_aj282v4o",
+                                key: "Column_4jrd7fn3",
                                 type: "Column",
                                 path: "PantryPage.body[0].children[0].children[4].children[0].children[0].children[0]",
                                 name: "Column",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_9e1car35",
+                                    key: "Text_3oqzgti4",
                                     type: "Text",
                                     path: "PantryPage.body[0].children[0].children[4].children[0].children[0].children[0].children[0]",
                                     name: "Text",
                                     text: "Add an ingredient",
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_949gay01",
+                                    key: "Text_8yolzih0",
                                     type: "Text",
                                     path: "PantryPage.body[0].children[0].children[4].children[0].children[0].children[0].children[1]",
                                     name: "Text",
                                     text: "Edit ingredient",
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_guim2cbp",
+                                    key: "Text_agdrdkix",
                                     type: "Text",
                                     path: "PantryPage.body[0].children[0].children[4].children[0].children[0].children[0].children[2]",
                                     name: "Text",
@@ -290,7 +290,7 @@ abstract final class PantryPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "IconButton_btv00d1r",
+                                key: "IconButton_2feab85k",
                                 type: "IconButton",
                                 path: "PantryPage.body[0].children[0].children[4].children[0].children[0].children[1]",
                                 name: "IconButton",
@@ -301,7 +301,7 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_kqvc2jet",
+                            key: "TextField_0648b6cc",
                             type: "TextField",
                             path: "PantryPage.body[0].children[0].children[4].children[0].children[1]",
                             name: "PantryNameField",
@@ -311,7 +311,7 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_6slwupsd",
+                            key: "TextField_l7qg59c2",
                             type: "TextField",
                             path: "PantryPage.body[0].children[0].children[4].children[0].children[2]",
                             name: "PantryQtyField",
@@ -321,7 +321,7 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "DropDown_rt6lielz",
+                            key: "DropDown_ud0ubxjd",
                             type: "DropDown",
                             path: "PantryPage.body[0].children[0].children[4].children[0].children[3]",
                             name: "Dropdown",
@@ -330,7 +330,7 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_stcc09p5",
+                            key: "Button_ahgyy3tb",
                             type: "Button",
                             path: "PantryPage.body[0].children[0].children[4].children[0].children[4]",
                             name: "AddPantryItemButton",
@@ -340,7 +340,7 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_rb1j82rb",
+                            key: "Button_2o8na390",
                             type: "Button",
                             path: "PantryPage.body[0].children[0].children[4].children[0].children[5]",
                             name: "SavePantryItemButton",
@@ -354,7 +354,7 @@ abstract final class PantryPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_bj2asu7g",
+                    key: "Container_a4kdi8l8",
                     type: "Container",
                     path: "PantryPage.body[0].children[0].children[5]",
                     name: "Container",
@@ -363,19 +363,19 @@ abstract final class PantryPageWidgets {
                     ],
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Row_5zfpxrdv",
+                        key: "Row_o2t1dzoz",
                         type: "Row",
                         path: "PantryPage.body[0].children[0].children[5].children[0]",
                         name: "Row",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Container_0qyinfkd",
+                            key: "Container_rf71utdw",
                             type: "Container",
                             path: "PantryPage.body[0].children[0].children[5].children[0].children[0]",
                             name: "Container",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Icon_46ulw6bb",
+                                key: "Icon_1m5wagg5",
                                 type: "Icon",
                                 path: "PantryPage.body[0].children[0].children[5].children[0].children[0].children[0]",
                                 name: "Icon",
@@ -383,27 +383,27 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Column_gh6lm6n8",
+                            key: "Column_43032r76",
                             type: "Column",
                             path: "PantryPage.body[0].children[0].children[5].children[0].children[1]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_blt9ngmn",
+                                key: "Text_dr9wcpok",
                                 type: "Text",
                                 path: "PantryPage.body[0].children[0].children[5].children[0].children[1].children[0]",
                                 name: "Text",
                                 text: "AI CHEF",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_tjreu8bp",
+                                key: "Text_sbhladnb",
                                 type: "Text",
                                 path: "PantryPage.body[0].children[0].children[5].children[0].children[1].children[1]",
                                 name: "Text",
                                 text: "Make something with these",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_dt86hfou",
+                                key: "Text_in6x6zgi",
                                 type: "Text",
                                 path: "PantryPage.body[0].children[0].children[5].children[0].children[1].children[2]",
                                 name: "Text",
@@ -412,7 +412,7 @@ abstract final class PantryPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Icon_51uhmxnr",
+                            key: "Icon_fslz3u7w",
                             type: "Icon",
                             path: "PantryPage.body[0].children[0].children[5].children[0].children[2]",
                             name: "Icon",
@@ -422,37 +422,37 @@ abstract final class PantryPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "ListView_f6c0xdtw",
+                    key: "ListView_iqiwu4xe",
                     type: "ListView",
                     path: "PantryPage.body[0].children[0].children[6]",
                     name: "PantryListView",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Container_fwiwp30s",
+                        key: "Container_v0acju52",
                         type: "Container",
                         path: "PantryPage.body[0].children[0].children[6].children[0]",
                         name: "Container",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Column_3aigmmrd",
+                            key: "Column_zk0ibqvg",
                             type: "Column",
                             path: "PantryPage.body[0].children[0].children[6].children[0].children[0]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Column_rnhrvy5z",
+                                key: "Column_doq47u02",
                                 type: "Column",
                                 path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[0]",
                                 name: "Column",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Container_9jl0hiur",
+                                    key: "Container_zzybyx4k",
                                     type: "Container",
                                     path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[0].children[0]",
                                     name: "Container",
                                     children: <ffai.ProjectWidgetHandle>[
                                       ffai.ProjectWidgetHandle(
-                                        key: "Text_8doesymi",
+                                        key: "Text_wok1xocr",
                                         type: "Text",
                                         path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[0].children[0].children[0]",
                                         name: "Text",
@@ -461,13 +461,13 @@ abstract final class PantryPageWidgets {
                                     ],
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_5ox0wyof",
+                                    key: "Text_h5h36u6g",
                                     type: "Text",
                                     path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[0].children[1]",
                                     name: "Text",
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_q07146yx",
+                                    key: "Text_kg6yvk9h",
                                     type: "Text",
                                     path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[0].children[2]",
                                     name: "Text",
@@ -475,13 +475,13 @@ abstract final class PantryPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Row_fglbrajo",
+                                key: "Row_wavbkmb4",
                                 type: "Row",
                                 path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[1]",
                                 name: "Row",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "IconButton_x8yz1yyb",
+                                    key: "IconButton_vdy96gfo",
                                     type: "IconButton",
                                     path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[1].children[0]",
                                     name: "IconButton",
@@ -490,7 +490,7 @@ abstract final class PantryPageWidgets {
                                     ],
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "IconButton_5pmjnonm",
+                                    key: "IconButton_j1sl0fae",
                                     type: "IconButton",
                                     path: "PantryPage.body[0].children[0].children[6].children[0].children[0].children[1].children[1]",
                                     name: "IconButton",

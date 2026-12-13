@@ -290,8 +290,8 @@ return qtyText.toLowerCase().contains(activeCategory.toLowerCase());
   });
 
   final buildRecipeRequest = app.customFunction(
-    'buildRecipeRequestJson',
-    args: {'ingredientsText': string, 'servings': string},
+    'buildAuthedRecipeRequestJson',
+    args: {'ingredientsText': string, 'servings': string, 'authToken': string},
     returns: string,
     description:
         'Builds the structured /generate-recipe JSON body from pantry ingredient text.',
@@ -335,7 +335,7 @@ for (final part in parts) {
   });
 }
 final n = (int.tryParse((servings ?? '').trim()) ?? 2).clamp(1, 12);
-return jsonEncode({'servings': n, 'ingredients': list});
+return jsonEncode({'servings': n, 'ingredients': list, 'idToken': authToken ?? ''});
 ''',
   );
 
@@ -471,14 +471,14 @@ return n + ' ' + o.substring(idx).trim();
   app.api(proxyRecipe);
 
   final proxyScan = Endpoint.post(
-    'AiScanProxy',
+    'AiScanAuthProxy',
     '$_workerUrl/scan-ingredients',
     variables: {'imageBase64': string, 'authToken': string},
     headers: const {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer <authToken>',
     },
-    body: const {'imageBase64': '<imageBase64>', 'mimeType': 'image/jpeg'},
+    body: const {'imageBase64': '<imageBase64>', 'mimeType': 'image/jpeg', 'idToken': '<authToken>'},
     response: aiScanResponse,
   );
   app.api(proxyScan);
@@ -1600,6 +1600,7 @@ return n + ' ' + o.substring(idx).trim();
                                 ff.Pages.scanPage.state.detectedItems,
                               ),
                               'servings': '2',
+                              'authToken': CustomFunction(authTokenFn, args: const {}),
                             },
                           ),
                           'authToken': CustomFunction(authTokenFn, args: const {}),
@@ -2014,6 +2015,7 @@ return n + ' ' + o.substring(idx).trim();
                           ff.Pages.aiChefPage.state.scannedIngredients,
                         ),
                         'servings': '2',
+                        'authToken': CustomFunction(authTokenFn, args: const {}),
                       },
                     ),
                     'authToken': CustomFunction(authTokenFn, args: const {}),

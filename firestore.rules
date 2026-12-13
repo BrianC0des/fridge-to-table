@@ -1,39 +1,152 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Ownership model: every user-owned document carries the owner's
+// account email in `userEmail`, and the app queries with
+// where('userEmail', '==', request.auth.token.email).
+//
+// Collection: users/{uid}
+//   - uid: string (required, immutable)
+//   - email: string (required)
+//   - display_name, photo_url, phone_number: string (optional)
+//   - created_time: timestamp (optional)
+//
+// Collection: pantry_items/{id}
+//   - userEmail: string (required, immutable, <=254)
+//   - name: string (required, 1..120)
+//   - quantity: string (required, <=120)  "amount · category"
+//   - addedAt: timestamp (required, immutable)
+//
+// Collection: recipes/{id}
+//   - userEmail: string (required, immutable, <=254)
+//   - title: string (required, 1..160)
+//   - ingredientsText: string (required, <=8000)
+//   - stepsText: string (required, <=20000)
+//   - isFavorite: bool (required)
+//   - createdAt: timestamp (required, immutable)
+//
+// Collection: shopping_items/{id}
+//   - userEmail: string (required, immutable, <=254)
+//   - name: string (required, 1..160)
+//   - checked: bool (required)
+//   - addedAt: timestamp (required, immutable)
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isSignedIn() {
-      return request.auth != null;
+
+    // -------------------------------------------------------------
+    // Helpers
+    // -------------------------------------------------------------
+    function isAuthenticated() {
+      return request.auth != null && request.auth.token.email != null;
     }
 
-    function isOwnerByEmail() {
-      return isSignedIn() && resource.data.userEmail == request.auth.token.email;
+    function ownsExisting() {
+      return isAuthenticated()
+        && resource.data.userEmail == request.auth.token.email;
     }
 
-    function willOwnByEmail() {
-      return isSignedIn() && request.resource.data.userEmail == request.auth.token.email;
+    function ownsIncoming() {
+      return isAuthenticated()
+        && request.resource.data.userEmail == request.auth.token.email;
     }
 
+    function unchanged(field) {
+      return request.resource.data[field] == resource.data[field];
+    }
+
+    function onlyChanged(keys) {
+      return request.resource.data
+        .diff(resource.data)
+        .affectedKeys()
+        .hasOnly(keys);
+    }
+
+    // -------------------------------------------------------------
+    // Domain validators
+    // -------------------------------------------------------------
+    function isValidPantryItem(d) {
+      return d.keys().hasAll(['userEmail', 'name', 'quantity', 'addedAt'])
+        && d.keys().hasOnly(['userEmail', 'name', 'quantity', 'addedAt'])
+        && d.userEmail is string && d.userEmail.size() <= 254
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.quantity is string && d.quantity.size() <= 120
+        && d.addedAt is timestamp;
+    }
+
+    function isValidRecipe(d) {
+      return d.keys().hasAll(
+          ['userEmail', 'title', 'ingredientsText', 'stepsText', 'isFavorite', 'createdAt'])
+        && d.keys().hasOnly(
+          ['userEmail', 'title', 'ingredientsText', 'stepsText', 'isFavorite', 'createdAt'])
+        && d.userEmail is string && d.userEmail.size() <= 254
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 160
+        && d.ingredientsText is string && d.ingredientsText.size() <= 8000
+        && d.stepsText is string && d.stepsText.size() <= 20000
+        && d.isFavorite is bool
+        && d.createdAt is timestamp;
+    }
+
+    function isValidShoppingItem(d) {
+      return d.keys().hasAll(['userEmail', 'name', 'checked', 'addedAt'])
+        && d.keys().hasOnly(['userEmail', 'name', 'checked', 'addedAt'])
+        && d.userEmail is string && d.userEmail.size() <= 254
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 160
+        && d.checked is bool
+        && d.addedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------
+    // Collections
+    // -------------------------------------------------------------
     match /users/{userId} {
-      allow read, write: if isSignedIn() && request.auth.uid == userId;
+      // Owner-only. The document id is the auth UID, so ownership is
+      // proven by the path; profile fields are written by the auth flow.
+      allow read, create, update: if isAuthenticated()
+        && request.auth.uid == userId;
+      allow delete: if false;
     }
 
     match /pantry_items/{docId} {
-      allow read, delete: if isOwnerByEmail();
-      allow create: if willOwnByEmail();
-      allow update: if isOwnerByEmail() && willOwnByEmail();
+      allow read, delete: if ownsExisting();
+      allow create: if ownsIncoming() && isValidPantryItem(request.resource.data);
+      allow update: if ownsExisting()
+        && ownsIncoming()
+        && isValidPantryItem(request.resource.data)
+        && unchanged('userEmail')
+        && unchanged('addedAt')
+        && onlyChanged(['name', 'quantity']);
     }
 
     match /recipes/{docId} {
-      allow read, delete: if isOwnerByEmail();
-      allow create: if willOwnByEmail();
-      allow update: if isOwnerByEmail() && willOwnByEmail();
+      allow read, delete: if ownsExisting();
+      allow create: if ownsIncoming() && isValidRecipe(request.resource.data);
+      allow update: if ownsExisting()
+        && ownsIncoming()
+        && isValidRecipe(request.resource.data)
+        && unchanged('userEmail')
+        && unchanged('createdAt')
+        && unchanged('title')
+        && unchanged('ingredientsText')
+        && unchanged('stepsText')
+        && onlyChanged(['isFavorite']);
     }
 
     match /shopping_items/{docId} {
-      allow read, delete: if isOwnerByEmail();
-      allow create: if willOwnByEmail();
-      allow update: if isOwnerByEmail() && willOwnByEmail();
+      allow read, delete: if ownsExisting();
+      allow create: if ownsIncoming() && isValidShoppingItem(request.resource.data);
+      allow update: if ownsExisting()
+        && ownsIncoming()
+        && isValidShoppingItem(request.resource.data)
+        && unchanged('userEmail')
+        && unchanged('addedAt')
+        && unchanged('name')
+        && onlyChanged(['checked']);
     }
   }
 }

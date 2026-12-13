@@ -56,7 +56,7 @@ abstract final class ScanPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_zqgc3v93",
+                  key: "Text_zv8heb8y",
                   type: "Text",
                   path: "ScanPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -74,38 +74,38 @@ abstract final class ScanPageWidgets {
             name: "ScanBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_velex3w5",
+                key: "Column_7il8uhka",
                 type: "Column",
                 path: "ScanPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Container_dbbif5z7",
+                    key: "Container_8pwzgc87",
                     type: "Container",
                     path: "ScanPage.body[0].children[0].children[0]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_csag0i9m",
+                        key: "Column_pippkaq1",
                         type: "Column",
                         path: "ScanPage.body[0].children[0].children[0].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Column_lt8y9flv",
+                            key: "Column_b06s74si",
                             type: "Column",
                             path: "ScanPage.body[0].children[0].children[0].children[0].children[0]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_opmrlb3e",
+                                key: "Text_npigv7ss",
                                 type: "Text",
                                 path: "ScanPage.body[0].children[0].children[0].children[0].children[0].children[0]",
                                 name: "Text",
                                 text: "Scan your fridge",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_o44kb2nk",
+                                key: "Text_my5jvv4k",
                                 type: "Text",
                                 path: "ScanPage.body[0].children[0].children[0].children[0].children[0].children[1]",
                                 name: "Text",
@@ -114,31 +114,31 @@ abstract final class ScanPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Container_0zvbnpu6",
+                            key: "Container_kofgu1zx",
                             type: "Container",
                             path: "ScanPage.body[0].children[0].children[0].children[0].children[1]",
                             name: "Container",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Column_jvmu858b",
+                                key: "Column_7pd6wg7f",
                                 type: "Column",
                                 path: "ScanPage.body[0].children[0].children[0].children[0].children[1].children[0]",
                                 name: "Column",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Icon_te1br5b4",
+                                    key: "Icon_zkxvz8eg",
                                     type: "Icon",
                                     path: "ScanPage.body[0].children[0].children[0].children[0].children[1].children[0].children[0]",
                                     name: "Icon",
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "Container_exabakmj",
+                                    key: "Container_vie64oqx",
                                     type: "Container",
                                     path: "ScanPage.body[0].children[0].children[0].children[0].children[1].children[0].children[1]",
                                     name: "Container",
                                     children: <ffai.ProjectWidgetHandle>[
                                       ffai.ProjectWidgetHandle(
-                                        key: "Text_q0afsuoz",
+                                        key: "Text_dayqyacq",
                                         type: "Text",
                                         path: "ScanPage.body[0].children[0].children[0].children[0].children[1].children[0].children[1].children[0]",
                                         name: "Text",
@@ -151,7 +151,7 @@ abstract final class ScanPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_myt3dtxh",
+                            key: "Button_58sb3572",
                             type: "Button",
                             path: "ScanPage.body[0].children[0].children[0].children[0].children[2]",
                             name: "CenterScanPhotoButton",
@@ -165,25 +165,25 @@ abstract final class ScanPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_rbgre97y",
+                    key: "Container_5lpx6ccl",
                     type: "Container",
                     path: "ScanPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_g6wgydxc",
+                        key: "Column_vloewdk6",
                         type: "Column",
                         path: "ScanPage.body[0].children[0].children[1].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "ProgressBar_o3brq4qr",
+                            key: "ProgressBar_8col7hcb",
                             type: "ProgressBar",
                             path: "ScanPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "ProgressBar",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_3dzy0msd",
+                            key: "Text_veoxle69",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[1].children[0].children[1]",
                             name: "Text",
@@ -194,39 +194,39 @@ abstract final class ScanPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_oc04mkru",
+                    key: "Container_86n99pqo",
                     type: "Container",
                     path: "ScanPage.body[0].children[0].children[2]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_fpxe5aka",
+                        key: "Column_7qy5m6yl",
                         type: "Column",
                         path: "ScanPage.body[0].children[0].children[2].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_49rd8hhr",
+                            key: "Text_eea8q2x8",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[2].children[0].children[0]",
                             name: "Text",
                             text: "DETECTED ITEMS",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_q7s3zkcp",
+                            key: "Text_5bxr4mxe",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[2].children[0].children[1]",
                             name: "Text",
                             text: "Looks like a great start",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Container_kpgg4l4y",
+                            key: "Container_f4vretrg",
                             type: "Container",
                             path: "ScanPage.body[0].children[0].children[2].children[0].children[2]",
                             name: "Container",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_ejnjfset",
+                                key: "Text_4vuwdd91",
                                 type: "Text",
                                 path: "ScanPage.body[0].children[0].children[2].children[0].children[2].children[0]",
                                 name: "Text",
@@ -234,7 +234,7 @@ abstract final class ScanPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_o2nqscea",
+                            key: "Button_pim7qomk",
                             type: "Button",
                             path: "ScanPage.body[0].children[0].children[2].children[0].children[3]",
                             name: "ScanGenerateRecipeButton",
@@ -248,32 +248,32 @@ abstract final class ScanPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_ctupglnh",
+                    key: "Container_m8itnwxw",
                     type: "Container",
                     path: "ScanPage.body[0].children[0].children[3]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_oolmmebc",
+                        key: "Column_0fz6qlot",
                         type: "Column",
                         path: "ScanPage.body[0].children[0].children[3].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_ag8vrsza",
+                            key: "Text_ae0lqfj9",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[3].children[0].children[0]",
                             name: "Text",
                             text: "Suggested Recipe",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_82z4ff8t",
+                            key: "Text_2pwomyt7",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[3].children[0].children[1]",
                             name: "Text",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_1wk25u9x",
+                            key: "Button_nl48kg5k",
                             type: "Button",
                             path: "ScanPage.body[0].children[0].children[3].children[0].children[2]",
                             name: "ScanSaveRecipeButton",
@@ -287,40 +287,40 @@ abstract final class ScanPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_3ahlscas",
+                    key: "Container_vjo55rt5",
                     type: "Container",
                     path: "ScanPage.body[0].children[0].children[4]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_ddhzzjz3",
+                        key: "Column_gmrxwjv3",
                         type: "Column",
                         path: "ScanPage.body[0].children[0].children[4].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_jlr6t860",
+                            key: "Text_j4mj9jea",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[4].children[0].children[0]",
                             name: "Text",
                             text: "Tips for a better scan",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_gaqm4b9m",
+                            key: "Text_ow58n67w",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[4].children[0].children[1]",
                             name: "Text",
                             text: "Use good lighting and keep the whole shelf in frame.",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_2go7usdi",
+                            key: "Text_pars0u8j",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[4].children[0].children[2]",
                             name: "Text",
                             text: "Review the detected items before generating a recipe.",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_7j38ubny",
+                            key: "Text_vnjk3lwl",
                             type: "Text",
                             path: "ScanPage.body[0].children[0].children[4].children[0].children[3]",
                             name: "Text",

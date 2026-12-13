@@ -167,6 +167,7 @@ abstract final class CustomWidgets {
 
 abstract final class CustomCode {
   static const functions = <String>[
+    "buildAuthedRecipeRequestJson",
     "buildRecipeRequestJson",
     "currentAuthToken",
     "extractRecipeIngredients",

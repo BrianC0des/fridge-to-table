@@ -40,14 +40,18 @@ meals from ingredients a user already has. Team of 3, academic demo scope.
   Cloudflare Worker, which verifies it and calls Gemini. Provider keys live only
   in Worker secrets (`GEMINI_KEYS`).
 - AI token in the client: custom function `currentAuthToken` returns
-  FlutterFlow's `currentJwtToken`.
-- AI request body: custom function `buildRecipeRequestJson` turns ingredient
-  text into `{servings, ingredients:[{name, quantity, unit, quantityType}]}`.
+  FlutterFlow's `currentJwtToken`. The token is sent **inside the JSON request
+  body** (`idToken`) because the FlutterFlow DSL does not substitute variables
+  into API header templates - it was sending the literal `Bearer <authToken>`.
+- AI request body: custom function `buildAuthedRecipeRequestJson` turns
+  ingredient text into
+  `{servings, ingredients:[{name, quantity, unit, quantityType}], idToken}`.
 - AI response parsing: `formatRecipeEnvelope` / `formatScanEnvelope` over the
   structs `AiRecipeResponse`, `AiScanResponse`, `AiRecipe`, `AiIngredient`,
   `AiScanIngredient`.
-- Worker contract: `/generate-recipe` and `/scan-ingredients`, both requiring
-  `Authorization: Bearer <Firebase ID token>`. Errors are
+- Worker contract: `/generate-recipe` and `/scan-ingredients`, both requiring a
+  Firebase ID token (accepted as `Authorization: Bearer <token>` or, because of
+  the client limitation above, as `idToken` in the JSON body). Errors are
   `{status:"error", code, message}`. Daily recipe limit is 5 per UID per
   Philippines calendar day (best-effort, KV). See `handoff/handoff/API_CONTRACTS.md`.
 - `ALLOWED_ORIGINS` on the Worker is currently empty: native requests work,
@@ -85,8 +89,10 @@ meals from ingredients a user already has. Team of 3, academic demo scope.
 
 ## Next steps
 
-1. Test the AI end-to-end with a signed-in user (recipe + scan). Add the web
-   preview origin to `ALLOWED_ORIGINS` if testing in a browser.
+1. AI recipe generation verified end-to-end in the web preview on 2026-12-14.
+   Still to verify: the scan path. `ALLOWED_ORIGINS` currently includes
+   `https://app.flutterflow.io` and `null` (sandboxed preview); tighten it once
+   testing moves to a real deployment.
 2. Wire real actions for the placeholder recipe-detail buttons (or remove them).
 3. Submission docs: Project Brief, AI Build Log + reflection, contribution
    sheet, 5-8 slides, 2-3 minute demo video.
