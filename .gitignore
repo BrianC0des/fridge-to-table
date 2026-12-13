@@ -24,3 +24,5 @@ libraries/*/dsl_json/
 .dart_tool/
 .packages
 build/
+
+.flutterflow/*.tmp
