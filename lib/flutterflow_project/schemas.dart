@@ -175,6 +175,8 @@ abstract final class CustomCode {
     "formatRecipeEnvelope",
     "formatScanEnvelope",
     "matchesPantryCategory",
+    "mergeQtyCategory",
+    "pantryItemsToAiText",
     "pantryItemsToText",
     "uploadedFileToBase64",
   ];

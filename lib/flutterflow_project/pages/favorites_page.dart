@@ -38,7 +38,7 @@ abstract final class FavoritesPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_zc6lngvf",
+                  key: "Text_jax6tvfx",
                   type: "Text",
                   path: "FavoritesPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -56,19 +56,19 @@ abstract final class FavoritesPageWidgets {
             name: "FavoritesBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_3nsni1u3",
+                key: "Column_89aggdwh",
                 type: "Column",
                 path: "FavoritesPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Row_ck5xcqlv",
+                    key: "Row_gc67fu3g",
                     type: "Row",
                     path: "FavoritesPage.body[0].children[0].children[0]",
                     name: "Row",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "IconButton_amm3hqru",
+                        key: "IconButton_dtqv5n7v",
                         type: "IconButton",
                         path: "FavoritesPage.body[0].children[0].children[0].children[0]",
                         name: "IconButton",
@@ -77,20 +77,20 @@ abstract final class FavoritesPageWidgets {
                         ],
                       ),
                       ffai.ProjectWidgetHandle(
-                        key: "Column_02r797b1",
+                        key: "Column_hi1465ec",
                         type: "Column",
                         path: "FavoritesPage.body[0].children[0].children[0].children[1]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_ldj6vfit",
+                            key: "Text_67vc07l0",
                             type: "Text",
                             path: "FavoritesPage.body[0].children[0].children[0].children[1].children[0]",
                             name: "Text",
                             text: "SAVED RECIPES",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Text_lcalxjow",
+                            key: "Text_bfp24klm",
                             type: "Text",
                             path: "FavoritesPage.body[0].children[0].children[0].children[1].children[1]",
                             name: "Text",
@@ -101,13 +101,13 @@ abstract final class FavoritesPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "ListView_si5g02jd",
+                    key: "ListView_mtqx7myr",
                     type: "ListView",
                     path: "FavoritesPage.body[0].children[0].children[1]",
                     name: "FavoritesListView",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Container_tpip7zia",
+                        key: "Container_e53qjzi7",
                         type: "Container",
                         path: "FavoritesPage.body[0].children[0].children[1].children[0]",
                         name: "Container",
@@ -116,25 +116,25 @@ abstract final class FavoritesPageWidgets {
                         ],
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Column_i9t33m3u",
+                            key: "Column_uudasq9z",
                             type: "Column",
                             path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Row_tlw4lp87",
+                                key: "Row_x02t8878",
                                 type: "Row",
                                 path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0].children[0]",
                                 name: "Row",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Container_eskgod5m",
+                                    key: "Container_eopk447t",
                                     type: "Container",
                                     path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0].children[0].children[0]",
                                     name: "Container",
                                     children: <ffai.ProjectWidgetHandle>[
                                       ffai.ProjectWidgetHandle(
-                                        key: "Text_j2tcgj8c",
+                                        key: "Text_5kjurriu",
                                         type: "Text",
                                         path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0].children[0].children[0].children[0]",
                                         name: "Text",
@@ -143,7 +143,7 @@ abstract final class FavoritesPageWidgets {
                                     ],
                                   ),
                                   ffai.ProjectWidgetHandle(
-                                    key: "IconButton_4re4glfz",
+                                    key: "IconButton_d4b8jgaq",
                                     type: "IconButton",
                                     path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0].children[0].children[1]",
                                     name: "IconButton",
@@ -154,13 +154,13 @@ abstract final class FavoritesPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_5z17xx2i",
+                                key: "Text_5eoxplzf",
                                 type: "Text",
                                 path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0].children[1]",
                                 name: "Text",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_fcldt9q8",
+                                key: "Text_ilecc6ej",
                                 type: "Text",
                                 path: "FavoritesPage.body[0].children[0].children[1].children[0].children[0].children[2]",
                                 name: "Text",

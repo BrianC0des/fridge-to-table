@@ -205,7 +205,7 @@ return base64Encode(file.bytes!);
   );
 
   final pantryToText = app.customFunction(
-    'pantryItemsToText',
+    'pantryItemsToAiText',
     args: {'items': listOf(ff.Collections.pantryItems)},
     returns: string,
     description:
@@ -215,7 +215,11 @@ if (items == null || items.isEmpty) {
   return '';
 }
 return items
-    .map((e) => e.quantity.isNotEmpty ? '\${e.name} (\${e.quantity})' : e.name)
+    .map((e) {
+      final q = (e.quantity ?? '').trim();
+      final n = e.name ?? '';
+      return q.isNotEmpty ? '\$n (\$q)' : n;
+    })
     .join(', ');
 ''',
   );
@@ -424,6 +428,23 @@ final start = text.indexOf('Steps:');
 if (start < 0) return (fallback ?? text);
 final body = text.substring(start + 'Steps:'.length).trim();
 return body.isEmpty ? (fallback ?? '') : body;
+''',
+  );
+
+  final mergeQtyCategory = app.customFunction(
+    'mergeQtyCategory',
+    args: {'newQty': string, 'oldQty': string},
+    returns: string,
+    description:
+        'Keeps the stored category suffix when the user edits only the amount.',
+    code: r'''
+final n = (newQty ?? '').trim();
+final o = oldQty ?? '';
+if (n.isEmpty) return o;
+if (n.contains('·')) return n;
+final idx = o.indexOf('·');
+if (idx < 0) return n;
+return n + ' ' + o.substring(idx).trim();
 ''',
   );
 
@@ -1177,13 +1198,12 @@ return body.isEmpty ? (fallback ?? '') : body;
                               args: {'name': State('pantryNameInput')},
                               returns: string,
                             ),
-                            'quantity': CodeExpression(
-                              "(qty ?? '').trim().isEmpty ? (oldQty ?? '') : (qty ?? '').trim()",
+                            'quantity': CustomFunction(
+                              mergeQtyCategory,
                               args: {
-                                'qty': State('pantryQtyInput'),
+                                'newQty': State('pantryQtyInput'),
                                 'oldQty': State('editingPantryQty'),
                               },
-                              returns: string,
                             ),
                           },
                         ),
@@ -2225,32 +2245,8 @@ return body.isEmpty ? (fallback ?? '') : body;
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 Row(
-                                  mainAxis:
-                                      MainAxis.spaceBetween,
+                                  mainAxis: MainAxis.end,
                                   children: [
-                                    Row(
-                                      spacing: 8,
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 4,
-                                          ),
-                                          borderRadius: 7,
-                                          color: Colors.hex(0xFFE8F2E7),
-                                          child: Text(
-                                            'Easy',
-                                            style: Styles.labelSmall,
-                                            color: Colors.primary,
-                                          ),
-                                        ),
-                                        Text(
-                                          '420 kcal',
-                                          style: Styles.labelSmall,
-                                          color: Colors.secondaryText,
-                                        ),
-                                      ],
-                                    ),
                                     Text(
                                       'View recipe →',
                                       style: Styles.labelMedium,
@@ -2441,16 +2437,6 @@ return body.isEmpty ? (fallback ?? '') : body;
                         ],
                       ),
                     ],
-                  ),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                    borderRadius: 7,
-                    color: Colors.hex(0xFFDFF0DD),
-                    child: Text(
-                      '98% PANTRY MATCH',
-                      style: Styles.labelSmall,
-                      color: Colors.primary,
-                    ),
                   ),
                   Text(
                     PageParam('recipe')['title'],

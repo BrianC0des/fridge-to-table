@@ -50,7 +50,7 @@ abstract final class SignInPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_57a5i2bd",
+                  key: "Text_65ek3bag",
                   type: "Text",
                   path: "SignInPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -68,37 +68,37 @@ abstract final class SignInPageWidgets {
             name: "SignInBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_99i9xesq",
+                key: "Column_2qmnwt2k",
                 type: "Column",
                 path: "SignInPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Container_ogplo8z9",
+                    key: "Container_m3ygxrnd",
                     type: "Container",
                     path: "SignInPage.body[0].children[0].children[0]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_4z5byhup",
+                        key: "Column_tqtkz7w8",
                         type: "Column",
                         path: "SignInPage.body[0].children[0].children[0].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Row_faj7ecd1",
+                            key: "Row_9tap56df",
                             type: "Row",
                             path: "SignInPage.body[0].children[0].children[0].children[0].children[0]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Container_hzmckuyt",
+                                key: "Container_kn0t2hhi",
                                 type: "Container",
                                 path: "SignInPage.body[0].children[0].children[0].children[0].children[0].children[0]",
                                 name: "Container",
                                 children: <ffai.ProjectWidgetHandle>[
                                   ffai.ProjectWidgetHandle(
-                                    key: "Text_haxx5zxs",
+                                    key: "Text_adrww5nn",
                                     type: "Text",
                                     path: "SignInPage.body[0].children[0].children[0].children[0].children[0].children[0].children[0]",
                                     name: "Text",
@@ -107,7 +107,7 @@ abstract final class SignInPageWidgets {
                                 ],
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_07glc0l2",
+                                key: "Text_bcd3ehi3",
                                 type: "Text",
                                 path: "SignInPage.body[0].children[0].children[0].children[0].children[0].children[1]",
                                 name: "Text",
@@ -116,20 +116,20 @@ abstract final class SignInPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Column_talradf8",
+                            key: "Column_kmwa48wu",
                             type: "Column",
                             path: "SignInPage.body[0].children[0].children[0].children[0].children[1]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_0rc5q8ls",
+                                key: "Text_iunilr29",
                                 type: "Text",
                                 path: "SignInPage.body[0].children[0].children[0].children[0].children[1].children[0]",
                                 name: "Text",
                                 text: "COOK SMARTER, WASTE LESS",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_0be4kq9l",
+                                key: "Text_90kaiug1",
                                 type: "Text",
                                 path: "SignInPage.body[0].children[0].children[0].children[0].children[1].children[1]",
                                 name: "Text",
@@ -142,32 +142,32 @@ abstract final class SignInPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_ffm9158c",
+                    key: "Container_cjimom8x",
                     type: "Container",
                     path: "SignInPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_fdvrrmuy",
+                        key: "Column_66owx7s1",
                         type: "Column",
                         path: "SignInPage.body[0].children[0].children[1].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Column_z7d6qa99",
+                            key: "Column_dk2itjhx",
                             type: "Column",
                             path: "SignInPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Column",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Text_g3f11hyh",
+                                key: "Text_emudiyjt",
                                 type: "Text",
                                 path: "SignInPage.body[0].children[0].children[1].children[0].children[0].children[0]",
                                 name: "Text",
                                 text: "Welcome back",
                               ),
                               ffai.ProjectWidgetHandle(
-                                key: "Text_uny0c9f8",
+                                key: "Text_vgi83evx",
                                 type: "Text",
                                 path: "SignInPage.body[0].children[0].children[1].children[0].children[0].children[1]",
                                 name: "Text",
@@ -176,7 +176,7 @@ abstract final class SignInPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_q8mfwdh7",
+                            key: "TextField_y8gmy8sm",
                             type: "TextField",
                             path: "SignInPage.body[0].children[0].children[1].children[0].children[1]",
                             name: "SignInEmailField",
@@ -186,7 +186,7 @@ abstract final class SignInPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_hes6d3jt",
+                            key: "TextField_md7twzv4",
                             type: "TextField",
                             path: "SignInPage.body[0].children[0].children[1].children[0].children[2]",
                             name: "SignInPasswordField",
@@ -196,13 +196,13 @@ abstract final class SignInPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Row_941l4jsi",
+                            key: "Row_0ffhijar",
                             type: "Row",
                             path: "SignInPage.body[0].children[0].children[1].children[0].children[3]",
                             name: "Row",
                             children: <ffai.ProjectWidgetHandle>[
                               ffai.ProjectWidgetHandle(
-                                key: "Button_jnt9dt74",
+                                key: "Button_oqmz1zcb",
                                 type: "Button",
                                 path: "SignInPage.body[0].children[0].children[1].children[0].children[3].children[0]",
                                 name: "ForgotPasswordButton",
@@ -214,7 +214,7 @@ abstract final class SignInPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_0hpqevad",
+                            key: "Button_hy5cxoku",
                             type: "Button",
                             path: "SignInPage.body[0].children[0].children[1].children[0].children[4]",
                             name: "SignInButton",
@@ -224,7 +224,7 @@ abstract final class SignInPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_z86q0942",
+                            key: "Button_4ax1d9ok",
                             type: "Button",
                             path: "SignInPage.body[0].children[0].children[1].children[0].children[5]",
                             name: "CreateAccountButton",

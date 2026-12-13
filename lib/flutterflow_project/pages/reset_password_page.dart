@@ -44,7 +44,7 @@ abstract final class ResetPasswordPageWidgets {
             slots: <String, List<ffai.ProjectWidgetHandle>>{
               "title": <ffai.ProjectWidgetHandle>[
                 ffai.ProjectWidgetHandle(
-                  key: "Text_xm0g3jh4",
+                  key: "Text_qif1ozx6",
                   type: "Text",
                   path: "ResetPasswordPage.appBar[0].title[0]",
                   name: "AppBar Title",
@@ -62,19 +62,19 @@ abstract final class ResetPasswordPageWidgets {
             name: "ResetPasswordBodyContainer",
             children: <ffai.ProjectWidgetHandle>[
               ffai.ProjectWidgetHandle(
-                key: "Column_ajusrr7n",
+                key: "Column_pi9flvc9",
                 type: "Column",
                 path: "ResetPasswordPage.body[0].children[0]",
                 name: "Column",
                 children: <ffai.ProjectWidgetHandle>[
                   ffai.ProjectWidgetHandle(
-                    key: "Row_9fqjnp69",
+                    key: "Row_9uuy2g3c",
                     type: "Row",
                     path: "ResetPasswordPage.body[0].children[0].children[0]",
                     name: "Row",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "IconButton_fdu15kuu",
+                        key: "IconButton_wpcr7loh",
                         type: "IconButton",
                         path: "ResetPasswordPage.body[0].children[0].children[0].children[0]",
                         name: "IconButton",
@@ -83,7 +83,7 @@ abstract final class ResetPasswordPageWidgets {
                         ],
                       ),
                       ffai.ProjectWidgetHandle(
-                        key: "Text_7tn6jrwd",
+                        key: "Text_f4j6u23k",
                         type: "Text",
                         path: "ResetPasswordPage.body[0].children[0].children[0].children[1]",
                         name: "Text",
@@ -92,26 +92,26 @@ abstract final class ResetPasswordPageWidgets {
                     ],
                   ),
                   ffai.ProjectWidgetHandle(
-                    key: "Container_35aqiahm",
+                    key: "Container_ho0qqvtn",
                     type: "Container",
                     path: "ResetPasswordPage.body[0].children[0].children[1]",
                     name: "Container",
                     children: <ffai.ProjectWidgetHandle>[
                       ffai.ProjectWidgetHandle(
-                        key: "Column_lieadzzy",
+                        key: "Column_nqfw6nue",
                         type: "Column",
                         path: "ResetPasswordPage.body[0].children[0].children[1].children[0]",
                         name: "Column",
                         children: <ffai.ProjectWidgetHandle>[
                           ffai.ProjectWidgetHandle(
-                            key: "Text_uvfgf8xt",
+                            key: "Text_t2qhhsn2",
                             type: "Text",
                             path: "ResetPasswordPage.body[0].children[0].children[1].children[0].children[0]",
                             name: "Text",
                             text: "Enter your email to receive a password reset link.",
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "TextField_3sd7p0he",
+                            key: "TextField_c5nqilo7",
                             type: "TextField",
                             path: "ResetPasswordPage.body[0].children[0].children[1].children[0].children[1]",
                             name: "ResetEmailField",
@@ -121,7 +121,7 @@ abstract final class ResetPasswordPageWidgets {
                             ],
                           ),
                           ffai.ProjectWidgetHandle(
-                            key: "Button_8gc08ebt",
+                            key: "Button_9dafghbl",
                             type: "Button",
                             path: "ResetPasswordPage.body[0].children[0].children[1].children[0].children[2]",
                             name: "SendResetLinkButton",
