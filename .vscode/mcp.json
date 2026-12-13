@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "flutterflow_ai": {
+      "type": "stdio",
+      "command": "dart",
+      "args": [
+        "/home/devchan/Work/ff-app/.flutterflow/sdk/flutterflow_ai/mcp/server.dill",
+        "--dir",
+        "/home/devchan/Work/ff-app"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "flutterflow_ai": {
+      "type": "local",
+      "command": [
+        "dart",
+        "/home/devchan/Work/ff-app/.flutterflow/sdk/flutterflow_ai/mcp/server.dill",
+        "--dir",
+        "/home/devchan/Work/ff-app"
+      ],
+      "enabled": true
+    }
+  }
+}

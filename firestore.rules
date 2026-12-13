@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerByEmail() {
+      return isSignedIn() && resource.data.userEmail == request.auth.token.email;
+    }
+
+    function willOwnByEmail() {
+      return isSignedIn() && request.resource.data.userEmail == request.auth.token.email;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /pantry_items/{docId} {
+      allow read, delete: if isOwnerByEmail();
+      allow create: if willOwnByEmail();
+      allow update: if isOwnerByEmail() && willOwnByEmail();
+    }
+
+    match /recipes/{docId} {
+      allow read, delete: if isOwnerByEmail();
+      allow create: if willOwnByEmail();
+      allow update: if isOwnerByEmail() && willOwnByEmail();
+    }
+
+    match /shopping_items/{docId} {
+      allow read, delete: if isOwnerByEmail();
+      allow create: if willOwnByEmail();
+      allow update: if isOwnerByEmail() && willOwnByEmail();
+    }
+  }
+}
